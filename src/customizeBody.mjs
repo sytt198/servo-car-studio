@@ -1,0 +1,172 @@
+import {Vector3} from 'three';
+import {resizeTread} from './geometry.mjs';
+
+export const DEFAULT_TIRE_COLOR = '#4b515a';
+export const bodyParameters = [
+  {id: 'bodyLength', label: '整车外廓长度', unit: 'mm', min: 101, max: 141, default: 101, step: 1,
+    note: '含车轮与前端电路板。调整长度时前后轮和相应支架一起移动。'},
+  {id: 'bodyWidth', label: '整车外廓宽度', unit: 'mm', min: 104.75, max: 136.75, default: 104.75, step: 1,
+    note: '左右对称展开，原上盖凸点的 8 mm 间距不变。'},
+  {id: 'wheelDiameter', label: '轮胎外径', unit: 'mm', min: 32, max: 36, default: 34, step: 0.25,
+    note: '四轮同步调整带纹理的外圈，保持轮毂与轴孔。'},
+];
+
+const [lengthParameter, widthParameter, diameterParameter] = bodyParameters;
+const symmetryZ = -.020;
+const nativePcbMinX = -.06899309;
+const leftPairs = [
+  {right: 'part-0329', left: 'part-0330', ring: 'part-0001', x: 15, z: 21.53706},
+  {right: 'part-0328', left: 'part-0331', ring: 'part-0332', x: -49.00004, z: 23.3},
+];
+const movingParts = new Map([
+  ['part-0322', [-1, 1]], ['part-0323', [-1, 1]],
+  ['part-0325', [1, 1]], ['part-0326', [1, -1]],
+]);
+for (const {right, left, ring, x} of leftPairs) {
+  const sign = Math.sign(x);
+  movingParts.set(right, [sign, 1]);
+  movingParts.set(left, [sign, -1]);
+  movingParts.set(ring, [sign, 1]);
+}
+
+export const normalizeTireColor = value => typeof value === 'string' && /^#[a-f\d]{6}$/i.test(value)
+  ? value.toLowerCase() : DEFAULT_TIRE_COLOR;
+
+function restGeometry(geometry) {
+  return {
+    geometry,
+    position: geometry.getAttribute('position').array.slice(),
+    normal: geometry.getAttribute('normal')?.array.slice(),
+  };
+}
+
+function updateGeometry({geometry, normal}, unchanged) {
+  geometry.getAttribute('position').needsUpdate = true;
+  if (unchanged && normal) {
+    const attr = geometry.getAttribute('normal');
+    attr.array.set(normal);
+    attr.needsUpdate = true;
+  } else geometry.computeVertexNormals();
+  geometry.computeBoundingBox();
+  geometry.computeBoundingSphere();
+}
+
+export function mirrorWheelGeometry(source) {
+  const result = source.clone();
+  const position = result.getAttribute('position');
+  const normal = result.getAttribute('normal');
+  const tangent = result.getAttribute('tangent');
+  for (let i = 0; i < position.count; i++) {
+    position.setZ(i, 2 * symmetryZ - position.getZ(i));
+    if (normal) normal.setZ(i, -normal.getZ(i));
+    if (tangent) tangent.setXYZW(i, tangent.getX(i), tangent.getY(i), -tangent.getZ(i), -tangent.getW(i));
+  }
+  const index = result.getIndex();
+  if (index) {
+    for (let i = 0; i < index.count; i += 3) {
+      const second = index.getX(i + 1);
+      index.setX(i + 1, index.getX(i + 2));
+      index.setX(i + 2, second);
+    }
+  } else {
+    const triangles = [];
+    for (let i = 0; i < position.count; i += 3) triangles.push(i, i + 2, i + 1);
+    result.setIndex(triangles);
+  }
+  result.computeBoundingBox();
+  result.computeBoundingSphere();
+  return result;
+}
+
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const band = (value, from, to) => clamp((value - from) / (to - from), 0, 1) * 2 - 1;
+const edge = (value, min, minEnd, maxStart, max) => value < minEnd
+  ? -clamp((minEnd - value) / (minEnd - min), 0, 1)
+  : clamp((value - maxStart) / (max - maxStart), 0, 1);
+
+function stretchShell(source, id, lengthTravel, widthTravel) {
+  const {geometry, position} = source;
+  const target = geometry.getAttribute('position').array;
+  const isCover = id === 'part-0327';
+  for (let i = 0; i < position.length; i += 3) {
+    const x = position[i], z = position[i + 2];
+    if (isCover) {
+      // All stud vertices lie inside these margins. Stretching only the uninterrupted rim preserves stud fit.
+      target[i] = x + Math.max(0, lengthTravel) * edge(x, -.063, -.06265, .03015, .031);
+      target[i + 2] = z + widthTravel * edge(z, -.050, -.0464, .00641, .010);
+    } else {
+      // The outer mounting zones translate rigidly. Changes are absorbed by the spans between the mounts.
+      target[i] = x + (id === 'part-0321' ? 0 : lengthTravel * band(x, -.044, -.0065));
+      target[i + 2] = z + widthTravel * band(z, -.032, -.008);
+    }
+  }
+  updateGeometry(source, !lengthTravel && !widthTravel);
+}
+
+export function createBodyCustomizer(parts) {
+  const adjustableWheels = [];
+  let tireMaterial;
+  for (const {right, left, ring, x, z} of leftPairs) {
+    const rightWheel = parts.get(right)?.object;
+    const leftWheel = parts.get(left)?.object;
+    const rightRing = parts.get(ring)?.object;
+    if (!rightWheel?.geometry || !leftWheel?.geometry || !rightRing?.geometry) continue;
+    leftWheel.geometry.dispose();
+    leftWheel.geometry = mirrorWheelGeometry(rightWheel.geometry);
+    tireMaterial ??= rightRing.material.clone();
+    rightRing.material = tireMaterial;
+    const leftRing = rightRing.clone(false);
+    leftRing.name = `${left}-tread`;
+    leftRing.userData = {};
+    leftRing.geometry = mirrorWheelGeometry(rightRing.geometry);
+    leftWheel.add(leftRing);
+    for (const [mesh, centerZ, radius] of [
+      [rightWheel, z, 16.5], [rightRing, z, 17],
+      [leftWheel, -40 - z, 16.5], [leftRing, -40 - z, 17],
+    ]) adjustableWheels.push({...restGeometry(mesh.geometry), center: [x, 6, centerZ], axis: [0, 0, 1], radius, protectedRadius: 12});
+  }
+
+  const shells = new Map();
+  for (const id of ['part-0320', 'part-0321', 'part-0324', 'part-0327']) {
+    const geometry = parts.get(id)?.object.geometry;
+    if (geometry) shells.set(id, restGeometry(geometry));
+  }
+  const offsets = new Map([...movingParts.keys(), 'part-0321'].map(id => [id, new Vector3()]));
+  const zero = new Vector3();
+  let lastDiameter, lastLength, lastWidth, lastTireColor;
+
+  return {
+    offsetFor: id => offsets.get(id) ?? zero,
+    apply(values = {}, color) {
+      const diameter = values.wheelDiameter ?? diameterParameter.default;
+      const length = values.bodyLength ?? lengthParameter.default;
+      const width = values.bodyWidth ?? widthParameter.default;
+      const tireColor = normalizeTireColor(color);
+      if (tireColor !== lastTireColor) {
+        tireMaterial?.color.set(tireColor);
+        lastTireColor = tireColor;
+      }
+      if (diameter !== lastDiameter) {
+        const delta = diameter - diameterParameter.default;
+        for (const wheel of adjustableWheels) {
+          resizeTread(wheel.position, wheel.geometry.getAttribute('position').array, wheel, delta);
+          updateGeometry(wheel, !delta);
+        }
+      }
+      if (diameter !== lastDiameter || length !== lastLength || width !== lastWidth) {
+        const rear = adjustableWheels[1]?.geometry.boundingBox.max.x ?? (.015 + diameter / 2000);
+        const front = adjustableWheels[5]?.geometry.boundingBox.min.x ?? (-.049 - diameter / 2000);
+        // The original PCB projects past the front wheel at small sizes. Keep it fixed and budget for both limits.
+        const lengthTravel = length === lengthParameter.default && diameter === diameterParameter.default ? 0
+          : Math.min(length / 1000 - rear + nativePcbMinX, (length / 1000 - (rear - front)) / 2);
+        const widthTravel = (width - widthParameter.default) / 2000;
+        for (const [id, [x, z]] of movingParts) offsets.get(id).set(x * lengthTravel, 0, z * widthTravel);
+        offsets.get('part-0321').set(-lengthTravel, 0, 0);
+        for (const [id, shell] of shells) stretchShell(shell, id, lengthTravel, widthTravel);
+      }
+      lastLength = length;
+      lastWidth = width;
+      lastDiameter = diameter;
+    },
+  };
+}

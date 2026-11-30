@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8fb">
+  <title>教育版小车 · 遥控器</title>
+  <style>
+    :root{color-scheme:light;--ink:#17314a;--muted:#687c8d;--blue:#1673d8;--line:#dfe8f0;--paper:#fff;--bg:#f4f8fb;--red:#ba3838}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #72b7ff;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.42}main{width:min(100%,560px);margin:0 auto;padding:28px 20px max(28px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:2.2px;font-weight:750;color:var(--blue)}h1{margin:3px 0 0;font-size:25px;letter-spacing:-.7px;font-weight:750}.connection{font-size:12px;display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted)}.dot{width:7px;height:7px;border-radius:100%;background:#a6b4bf}.connection.online .dot{background:#29916e}.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:22px}.drive-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.drive-head strong{font-size:17px}.subtitle{font-size:12px;color:var(--muted);margin:3px 0 0}.arm{padding:9px 15px;border:0;border-radius:10px;background:var(--blue);color:white;font-weight:650;white-space:nowrap}.arm.enabled{background:#e9f4ee;color:#247152}.notice{min-height:43px;font-size:12px;color:var(--muted);margin:16px 0 6px;text-align:center}.notice.error{color:var(--red)}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:334px;margin:0 auto 22px;touch-action:none;user-select:none;-webkit-user-select:none}.direction,.stop{height:86px;border:1px solid #dce8f4;border-radius:17px;background:#eef5fc;color:#285174;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;touch-action:none}.direction .arrow{font-size:25px;line-height:1}.direction .label{font-size:12px;font-weight:650}.direction.active{background:var(--blue);border-color:var(--blue);color:white;transform:scale(.97)}.direction[data-dir=forward]{grid-column:2}.direction[data-dir=left]{grid-column:1;grid-row:2}.stop{grid-column:2;grid-row:2;background:#fff0ee;border-color:#f5d3cf;color:var(--red);font-weight:750;font-size:16px}.stop small{font-size:10px;font-weight:500}.direction[data-dir=right]{grid-column:3;grid-row:2}.direction[data-dir=backward]{grid-column:2;grid-row:3}.speed-row{display:flex;justify-content:space-between;font-size:13px}.speed-row output{font-size:17px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--blue)}input[type=range]{display:block;width:100%;margin:12px 0 4px;accent-color:var(--blue);height:24px}.scale{display:flex;justify-content:space-between;color:#8494a2;font-size:10px}.wheel-state{display:flex;gap:20px;justify-content:center;margin-top:18px;padding-top:15px;border-top:1px solid #edf1f5;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.wheel-state b{color:var(--ink);font-weight:650}.hint{text-align:center;font-size:11px;color:var(--muted);margin:13px 0 24px}kbd{font:inherit;padding:1px 4px;border:1px solid #dbe3e9;border-radius:4px;background:#fff}details{border-top:1px solid var(--line)}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:17px 2px;font-weight:650;font-size:14px}summary::-webkit-details-marker{display:none}summary::after{content:'＋';color:var(--muted);font-size:18px}details[open] summary::after{content:'−'}.details-body{padding:0 2px 18px}.details-body p{font-size:12px;color:var(--muted);margin:0 0 14px}.cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;font-size:12px}.field input[type=number]{width:100%;min-width:0;border:1px solid #d3e0eb;border-radius:9px;background:#fff;color:var(--ink);padding:9px 10px}.check{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin:9px 0 15px}.check input{accent-color:var(--blue);width:16px;height:16px;margin:0}.span-field{max-width:200px}.save{width:100%;border:1px solid #bfd5e8;color:#2465a0;background:#ecf5fc;border-radius:10px;padding:11px;margin-top:16px;font-weight:650}.network{display:grid;grid-template-columns:66px 1fr;gap:7px;font-size:12px;margin:0}.network dt{color:var(--muted)}.network dd{margin:0;word-break:break-all}.network a{color:var(--blue);text-decoration:none}footer{margin-top:20px;font-size:10px;color:#8695a1;text-align:center;letter-spacing:.5px}@media(max-width:360px){main{padding:20px 14px}.panel{padding:18px 15px}.direction,.stop{height:76px}.drive-head strong{font-size:15px}.arm{padding:9px 10px}}
+  </style>
+</head>
+<body>
+<main>
+  <header><div><div class="eyebrow">MAKER CAR / EDUCATION</div><h1>让探索动起来。</h1></div><div class="connection" id="connection"><span class="dot"></span><span id="connection-text">连接中</span></div></header>
+  <section class="panel" aria-label="小车遥控器">
+    <div class="drive-head"><div><strong>小车遥控器</strong><p class="subtitle">按住行驶 · 松开即停</p></div><button class="arm" id="arm" disabled>启用控制</button></div>
+    <div class="notice" id="notice" role="status" aria-live="polite">正在连接小车，请稍候。</div>
+    <div class="pad" aria-label="方向控制">
+      <button class="direction" data-dir="forward" aria-label="按住前进" disabled><span class="arrow" aria-hidden="true">↑</span><span class="label">前进</span></button>
+      <button class="direction" data-dir="left" aria-label="按住左转" disabled><span class="arrow" aria-hidden="true">←</span><span class="label">左转</span></button>
+      <button class="stop" id="stop" aria-label="紧急停车并解除控制">停止<small>解除控制</small></button>
+      <button class="direction" data-dir="right" aria-label="按住右转" disabled><span class="arrow" aria-hidden="true">→</span><span class="label">右转</span></button>
+      <button class="direction" data-dir="backward" aria-label="按住后退" disabled><span class="arrow" aria-hidden="true">↓</span><span class="label">后退</span></button>
+    </div>
+    <div class="speed-row"><label for="speed">行驶速度</label><output id="speed-value" for="speed">35%</output></div>
+    <input id="speed" type="range" min="10" max="100" step="5" value="35" aria-label="行驶速度百分比">
+    <div class="scale"><span>慢速练习</span><span>全速</span></div>
+    <div class="wheel-state"><span>左轮 <b id="left-speed">0%</b></span><span>右轮 <b id="right-speed">0%</b></span><span id="safety">断线自动停车</span></div>
+  </section>
+  <p class="hint">键盘 <kbd>W A S D</kbd> / 方向键控制，<kbd>空格</kbd> 停止</p>
+  <details id="calibration">
+    <summary>舵机校准</summary>
+    <div class="details-body">
+      <p>首次使用请架空车轮，先以低速试转。停止时仍慢慢转动，可微调对应停止点；前进方向不对，可切换该轮反向。保存后需重新启用控制。</p>
+      <form id="config-form">
+        <div class="cal-grid">
+          <div><label class="field" for="left-neutral">左轮停止点 / μs<input id="left-neutral" type="number" min="1400" max="1600" step="1" value="1500" required></label><label class="check"><input id="left-invert" type="checkbox">左轮反向</label></div>
+          <div><label class="field" for="right-neutral">右轮停止点 / μs<input id="right-neutral" type="number" min="1400" max="1600" step="1" value="1500" required></label><label class="check"><input id="right-invert" type="checkbox" checked>右轮反向</label></div>
+        </div>
+        <label class="field span-field" for="max-delta">最大脉宽偏移 / μs<input id="max-delta" type="number" min="100" max="500" step="1" value="400" required></label>
+        <button class="save" id="save-config" type="submit" disabled>保存校准并停车</button>
+      </form>
+      <p style="margin:12px 0 0">360° 舵机控制转速与方向，不能指定角度。不同舵机停止点有差异；必要时还需调整舵机自带的中位电位器。</p>
+    </div>
+  </details>
+  <details>
+    <summary>连接与接线</summary>
+    <div class="details-body">
+      <dl class="network"><dt>Wi-Fi</dt><dd>MakerCar-C6</dd><dt>密码</dt><dd>烧录前在 ESP-IDF 中设置</dd><dt>控制地址</dt><dd><a href="http://192.168.4.1/">http://192.168.4.1</a></dd><dt>左轮信号</dt><dd id="left-pin">D8 · GPIO19</dd><dt>右轮信号</dt><dd id="right-pin">D9 · GPIO20</dd></dl>
+      <p style="margin:14px 0 0">连接小车热点后打开控制地址；提示“无互联网”时选择保持连接。舵机使用 5V 电源，与 C6 共地，勿接 3.3V 供电脚。</p>
+    </div>
+  </details>
+  <footer>ESP32-C6 · SG90 360° · 教育版小车</footer>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const buttons = [...document.querySelectorAll('.direction')];
+  const directionKeys = {w:'forward',ArrowUp:'forward',s:'backward',ArrowDown:'backward',a:'left',ArrowLeft:'left',d:'right',ArrowRight:'right'};
+  let online = false, localArmed = false, busy = false, configLoaded = false;
+  let direction = null, pointerId = null, heldKey = null, motionRevision = 0;
+  let commandVersion = 0, driveBusy = false, driveTimer = null, pollBusy = false;
+  let driveAbort = null, lastState = null;
+  let mutationTail = Promise.resolve();
+  function notice(text, error = false) { $('notice').textContent = text; $('notice').classList.toggle('error', error); }
+  function redraw() {
+    $('connection').classList.toggle('online', online);
+    $('connection-text').textContent = online ? '小车已连接' : '未连接';
+    $('arm').disabled = !online || busy;
+    $('arm').textContent = localArmed ? '已启用 · 解除' : '启用控制';
+    $('arm').classList.toggle('enabled', localArmed);
+    $('save-config').disabled = !online || busy || !configLoaded;
+    buttons.forEach(b => { b.disabled = !online || !localArmed || busy; b.classList.toggle('active', b.dataset.dir === direction); });
+  }
+  function clearIntent() {
+    direction = null; pointerId = null; heldKey = null; motionRevision++;
+    clearTimeout(driveTimer); driveTimer = null;
+    redraw();
+  }
+  function applyState(state, loadConfig = false) {
+    lastState = state; online = true;
+    $('left-speed').textContent = `${state.left_speed || 0}%`;
+    $('right-speed').textContent = `${state.right_speed || 0}%`;
+    $('left-pin').textContent = `D8 · GPIO${state.left_gpio}`;
+    $('right-pin').textContent = `D9 · GPIO${state.right_gpio}`;
+    if (state.timeout_ms) $('safety').textContent = `${state.timeout_ms / 1000} 秒失联停车`;
+    if (localArmed && !state.armed) {
+      localArmed = false; clearIntent();
+      notice('控制已解除，请重新启用。');
+    }
+    if (!configLoaded || loadConfig) {
+      $('left-neutral').value = state.left_neutral;
+      $('right-neutral').value = state.right_neutral;
+      $('left-invert').checked = state.left_invert;
+      $('right-invert').checked = state.right_invert;
+      $('max-delta').value = state.max_delta;
+      configLoaded = true;
+    }
+    redraw();
+  }
+  async function request(path, body, options = {}) {
+    const controller = options.controller || new AbortController();
+    const timer = setTimeout(() => controller.abort(), 450);
+    try {
+      const response = await fetch(path, {
+        method: body === undefined ? 'GET' : 'POST',
+        headers: body === undefined ? {} : {'Content-Type':'application/json'},
+        body: body === undefined ? undefined : JSON.stringify(body),
+        cache:'no-store', signal:controller.signal, keepalive:!!options.keepalive
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return await response.json();
+    } finally { clearTimeout(timer); }
+  }
+  function mutate(path, body, options = {}, valid = () => true) {
+    const operation = mutationTail.then(() => {
+      if (!valid()) throw new Error('Command superseded');
+      return request(path, body, options);
+    });
+    mutationTail = operation.catch(() => {});
+    return operation;
+  }
+  // Every loss of input clears local intent. A stopped page never re-arms itself.
+  async function emergencyStop(message = '已停止，重新启用后可继续。', disconnected = false) {
+    localArmed = false; clearIntent(); commandVersion++;
+    if (disconnected) online = false;
+    notice(message, disconnected); redraw();
+    const version = commandVersion;
+    try {
+      // Queue stop after the current request; a late drive must not follow stop.
+      const state = await mutate('/api/stop', {}, {keepalive:true});
+      if (version === commandVersion) applyState(state);
+    } catch (_) {
+      if (version === commandVersion) {
+        online = false; redraw();
+        notice('连接中断，小车将自动停车。重连后请重新启用。', true);
+      }
+    }
+  }
+  function speeds() {
+    const n = Number($('speed').value);
+    return direction === 'forward' ? {left:n,right:n} :
+      direction === 'backward' ? {left:-n,right:-n} :
+      direction === 'left' ? {left:-n,right:n} :
+      direction === 'right' ? {left:n,right:-n} : {left:0,right:0};
+  }
+  // One drive request at a time; no queue of old motion commands can accumulate.
+  async function pumpDrive() {
+    if (driveBusy || !localArmed || busy) return;
+    clearTimeout(driveTimer); driveTimer = null;
+    driveBusy = true;
+    const revision = motionRevision, version = ++commandVersion;
+    const payload = speeds();
+    driveAbort = new AbortController();
+    let okay = false;
+    try {
+      const state = await mutate('/api/drive', payload, {controller:driveAbort}, () => version === commandVersion && localArmed);
+      if (version === commandVersion) { applyState(state); okay = true; }
+    } catch (_) {
+      if (version === commandVersion) await emergencyStop('通信异常，已解除控制。请重新连接。', true);
+    } finally { driveBusy = false; driveAbort = null; }
+    if (okay && localArmed && !busy) {
+      if (revision !== motionRevision) void pumpDrive();
+      else if (direction) driveTimer = setTimeout(pumpDrive, 120);
+    }
+  }
+  function begin(dir) {
+    if (!online || !localArmed || busy || direction) return false;
+    direction = dir; motionRevision++; redraw();
+    notice('松开按键即可停车。'); void pumpDrive(); return true;
+  }
+  function release() {
+    if (!direction) return;
+    clearIntent(); notice('已停车，按住方向键继续。'); void pumpDrive();
+  }
+  buttons.forEach(button => {
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || pointerId !== null || heldKey !== null) return;
+      event.preventDefault();
+      if (begin(button.dataset.dir)) { pointerId = event.pointerId; button.setPointerCapture(event.pointerId); }
+    });
+    button.addEventListener('contextmenu', event => event.preventDefault());
+    button.addEventListener('lostpointercapture', event => {
+      if (pointerId === event.pointerId) void emergencyStop('触控已中断，请重新启用。');
+    });
+  });
+  window.addEventListener('pointerup', event => { if (event.pointerId === pointerId) release(); });
+  window.addEventListener('pointercancel', event => { if (event.pointerId === pointerId) void emergencyStop('触控已中断，请重新启用。'); });
+  document.addEventListener('keydown', event => {
+    if (event.code === 'Space') { event.preventDefault(); if (!event.repeat) void emergencyStop(); return; }
+    if (/INPUT|TEXTAREA|SELECT/.test(event.target.tagName) || event.altKey || event.ctrlKey || event.metaKey) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    const dir = directionKeys[key];
+    if (!dir) return;
+    event.preventDefault();
+    if (!event.repeat && heldKey === null && pointerId === null && begin(dir)) heldKey = key;
+  });
+  document.addEventListener('keyup', event => {
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    if (key === heldKey) { event.preventDefault(); release(); }
+  });
+  $('speed').addEventListener('input', () => { $('speed-value').textContent = `${$('speed').value}%`; if (direction) { motionRevision++; void pumpDrive(); } });
+  $('stop').addEventListener('click', () => void emergencyStop());
+  $('arm').addEventListener('click', async () => {
+    if (localArmed) { await emergencyStop(); return; }
+    if (!online || busy) return;
+    busy = true; clearIntent(); const version = ++commandVersion; redraw();
+    try {
+      const state = await mutate('/api/arm', {armed:true}, {}, () => version === commandVersion);
+      if (version === commandVersion && !document.hidden) {
+        localArmed = !!state.armed; applyState(state);
+        notice(localArmed ? '控制已启用，请按住方向键。' : '未能启用，请重试。', !localArmed);
+      }
+    } catch (_) { if (version === commandVersion) await emergencyStop('启用失败，请检查连接。', true); }
+    finally { busy = false; redraw(); }
+  });
+  $('config-form').addEventListener('submit', async event => {
+    event.preventDefault(); if (busy || !online || !event.target.reportValidity()) return;
+    localArmed = false; clearIntent(); busy = true;
+    const version = ++commandVersion; redraw();
+    const config = {left_neutral:Number($('left-neutral').value),right_neutral:Number($('right-neutral').value),left_invert:$('left-invert').checked,right_invert:$('right-invert').checked,max_delta:Number($('max-delta').value)};
+    // Wait for any drive to settle before applying calibration.
+    while (driveBusy) await new Promise(resolve => setTimeout(resolve, 15));
+    try {
+      await mutate('/api/stop', {}, {keepalive:true});
+      if (version !== commandVersion) return;
+      const state = await mutate('/api/config', config, {}, () => version === commandVersion);
+      if (version === commandVersion) { applyState(state, true); notice('校准已保存。请架空车轮，检查停止点。'); }
+    } catch (_) { if (version === commandVersion) await emergencyStop('保存失败，请检查连接后重试。', true); }
+    finally { busy = false; redraw(); }
+  });
+  async function poll() {
+    if (pollBusy || document.hidden || busy || driveBusy || direction) return;
+    pollBusy = true; const version = commandVersion;
+    try {
+      const wasOnline = online;
+      const state = await request('/api/status');
+      if (version === commandVersion && !busy && !driveBusy && !direction) {
+        applyState(state);
+        if (!wasOnline) notice('已连接。请先架空车轮，点击“启用控制”。');
+      }
+    } catch (_) { if (version === commandVersion) await emergencyStop('连接中断，小车将自动停车。', true); }
+    finally { pollBusy = false; }
+  }
+  window.addEventListener('blur', () => { if (localArmed || direction || busy) void emergencyStop('页面已离开，控制已解除。'); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) void emergencyStop('页面已离开，控制已解除。'); else void poll(); });
+  window.addEventListener('pagehide', () => { localArmed = false; clearIntent(); commandVersion++; if (driveAbort) driveAbort.abort(); fetch('/api/stop', {method:'POST',headers:{'Content-Type':'application/json'},body:'{}',keepalive:true}).catch(() => {}); });
+  redraw(); void poll(); setInterval(poll, 2000);
+})();
+</script>
+</body>
+</html>

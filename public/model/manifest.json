@@ -1,0 +1,5862 @@
+{
+  "schema": "servo-car-model/1",
+  "source": {
+    "name": "舵机小车.f3z",
+    "sha256": "972b9601a21f6e192449f10eb3a4c5f9daa7b0a8ecefe9af54ed6c0bc564fa0c",
+    "revision": 10,
+    "method": "Fusion native tessellation; cached BRep and bulk design stream signatures match the supplied archive"
+  },
+  "unit": "mm",
+  "glb": "servo-car.glb",
+  "parts": [
+    {
+      "id": "part-0001",
+      "name": "右驱动轮外圈",
+      "path": "小车+实体51",
+      "group": "drive",
+      "min": [
+        -1.99481,
+        -10.99999,
+        15.87412
+      ],
+      "max": [
+        31.99481,
+        22.99999,
+        30.87412
+      ],
+      "triangles": 828
+    },
+    {
+      "id": "part-0002",
+      "name": "Board~cZv8",
+      "path": "3D_PCB1_2026-11-19:1+Board~cZv8:1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        8.0,
+        -42.48739
+      ],
+      "max": [
+        -15.0127,
+        9.60005,
+        2.4873
+      ],
+      "triangles": 2008
+    },
+    {
+      "id": "part-0003",
+      "name": "TopCopper~cZv8 (55)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (55):1",
+      "group": "electronics",
+      "min": [
+        -59.74355,
+        9.61005,
+        -42.24355
+      ],
+      "max": [
+        -15.25654,
+        9.61005,
+        2.24346
+      ],
+      "triangles": 3226
+    },
+    {
+      "id": "part-0004",
+      "name": "TopCopper~cZv8",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8:1",
+      "group": "electronics",
+      "min": [
+        -45.21806,
+        9.61005,
+        -15.11004
+      ],
+      "max": [
+        -44.21806,
+        9.61005,
+        -7.11002
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0005",
+      "name": "TopCopper~cZv8 (1)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (1):1",
+      "group": "electronics",
+      "min": [
+        -47.75807,
+        9.61005,
+        -15.11004
+      ],
+      "max": [
+        -46.75807,
+        9.61005,
+        -7.11002
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0006",
+      "name": "TopCopper~cZv8 (2)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (2):1",
+      "group": "electronics",
+      "min": [
+        -17.501,
+        9.61005,
+        -9.42002
+      ],
+      "max": [
+        -15.801,
+        9.61005,
+        -7.72002
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0007",
+      "name": "TopCopper~cZv8 (3)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (3):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -9.33585
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -7.72002
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0008",
+      "name": "TopCopper~cZv8 (4)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (4):1",
+      "group": "electronics",
+      "min": [
+        -28.46193,
+        9.61005,
+        -16.61196
+      ],
+      "max": [
+        -27.19192,
+        9.61005,
+        -10.02202
+      ],
+      "triangles": 41
+    },
+    {
+      "id": "part-0009",
+      "name": "TopCopper~cZv8 (5)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (5):1",
+      "group": "electronics",
+      "min": [
+        -37.47894,
+        9.61005,
+        -16.61196
+      ],
+      "max": [
+        -36.20894,
+        9.61005,
+        -10.02202
+      ],
+      "triangles": 41
+    },
+    {
+      "id": "part-0010",
+      "name": "TopCopper~cZv8 (6)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (6):1",
+      "group": "electronics",
+      "min": [
+        -35.74919,
+        9.61005,
+        -32.6028
+      ],
+      "max": [
+        -24.16942,
+        9.61005,
+        -10.02202
+      ],
+      "triangles": 78
+    },
+    {
+      "id": "part-0011",
+      "name": "TopCopper~cZv8 (7)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (7):1",
+      "group": "electronics",
+      "min": [
+        -29.32739,
+        9.61005,
+        -34.70594
+      ],
+      "max": [
+        -23.66142,
+        9.61005,
+        -10.02202
+      ],
+      "triangles": 65
+    },
+    {
+      "id": "part-0012",
+      "name": "TopCopper~cZv8 (8)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (8):1",
+      "group": "electronics",
+      "min": [
+        -27.84988,
+        9.61005,
+        -16.6999
+      ],
+      "max": [
+        -25.15233,
+        9.61005,
+        -10.87001
+      ],
+      "triangles": 99
+    },
+    {
+      "id": "part-0013",
+      "name": "TopCopper~cZv8 (9)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (9):1",
+      "group": "electronics",
+      "min": [
+        -55.45113,
+        9.61005,
+        -41.31509
+      ],
+      "max": [
+        -21.82002,
+        9.61005,
+        -18.01217
+      ],
+      "triangles": 285
+    },
+    {
+      "id": "part-0014",
+      "name": "TopCopper~cZv8 (10)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (10):1",
+      "group": "electronics",
+      "min": [
+        -30.49149,
+        9.61005,
+        -25.9972
+      ],
+      "max": [
+        -24.90285,
+        9.61005,
+        -19.87744
+      ],
+      "triangles": 134
+    },
+    {
+      "id": "part-0015",
+      "name": "TopCopper~cZv8 (11)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (11):1",
+      "group": "electronics",
+      "min": [
+        -28.47997,
+        9.61005,
+        -33.78085
+      ],
+      "max": [
+        -26.92008,
+        9.61005,
+        -32.26007
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0016",
+      "name": "TopCopper~cZv8 (12)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (12):1",
+      "group": "electronics",
+      "min": [
+        -35.9625,
+        9.61005,
+        -38.77008
+      ],
+      "max": [
+        -34.63614,
+        9.61005,
+        -33.09737
+      ],
+      "triangles": 34
+    },
+    {
+      "id": "part-0017",
+      "name": "TopCopper~cZv8 (13)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (13):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -11.87585
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -10.26003
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0018",
+      "name": "TopCopper~cZv8 (14)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (14):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -11.87585
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -10.26003
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0019",
+      "name": "TopCopper~cZv8 (15)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (15):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -14.41586
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -12.80003
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0020",
+      "name": "TopCopper~cZv8 (16)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (16):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -14.41586
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -12.80003
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0021",
+      "name": "TopCopper~cZv8 (17)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (17):1",
+      "group": "electronics",
+      "min": [
+        -8.06693,
+        14.62147,
+        -16.50781
+      ],
+      "max": [
+        -6.40956,
+        14.62147,
+        -14.89199
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0022",
+      "name": "TopCopper~cZv8 (18)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (18):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -16.95586
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -15.34004
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0023",
+      "name": "TopCopper~cZv8 (19)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (19):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -19.49587
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -17.88004
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0024",
+      "name": "TopCopper~cZv8 (20)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (20):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -19.49587
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -17.88004
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0025",
+      "name": "TopCopper~cZv8 (21)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (21):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -22.03587
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -20.42005
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0026",
+      "name": "TopCopper~cZv8 (22)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (22):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -22.03587
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -20.42005
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0027",
+      "name": "TopCopper~cZv8 (23)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (23):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -24.57588
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -22.96005
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0028",
+      "name": "TopCopper~cZv8 (24)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (24):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -24.57588
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -22.96005
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0029",
+      "name": "TopCopper~cZv8 (25)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (25):1",
+      "group": "electronics",
+      "min": [
+        -48.87505,
+        9.61005,
+        -33.16167
+      ],
+      "max": [
+        -46.75807,
+        9.61005,
+        -24.89005
+      ],
+      "triangles": 47
+    },
+    {
+      "id": "part-0030",
+      "name": "TopCopper~cZv8 (26)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (26):1",
+      "group": "electronics",
+      "min": [
+        -50.68005,
+        9.61005,
+        -32.89008
+      ],
+      "max": [
+        -49.29807,
+        9.61005,
+        -24.89005
+      ],
+      "triangles": 34
+    },
+    {
+      "id": "part-0031",
+      "name": "TopCopper~cZv8 (27)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (27):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -27.11588
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -25.50006
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0032",
+      "name": "TopCopper~cZv8 (28)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (28):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -27.11588
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -25.50006
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0033",
+      "name": "TopCopper~cZv8 (29)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (29):1",
+      "group": "electronics",
+      "min": [
+        -20.0197,
+        9.61005,
+        -29.65589
+      ],
+      "max": [
+        -18.36232,
+        9.61005,
+        -28.04006
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0034",
+      "name": "TopCopper~cZv8 (30)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (30):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -29.65589
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -28.04006
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0035",
+      "name": "TopCopper~cZv8 (31)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (31):1",
+      "group": "electronics",
+      "min": [
+        -17.47969,
+        9.61005,
+        -32.19589
+      ],
+      "max": [
+        -15.82231,
+        9.61005,
+        -30.58007
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0036",
+      "name": "TopCopper~cZv8 (32)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (32):1",
+      "group": "electronics",
+      "min": [
+        -25.93996,
+        9.61005,
+        -33.78085
+      ],
+      "max": [
+        -24.38008,
+        9.61005,
+        -32.26007
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0037",
+      "name": "TopCopper~cZv8 (33)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (33):1",
+      "group": "electronics",
+      "min": [
+        -23.42002,
+        9.61005,
+        -33.86007
+      ],
+      "max": [
+        -21.82002,
+        9.61005,
+        -32.26007
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0038",
+      "name": "TopCopper~cZv8 (34)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (34):1",
+      "group": "electronics",
+      "min": [
+        -58.40869,
+        9.61005,
+        -32.64505
+      ],
+      "max": [
+        -27.19192,
+        9.61005,
+        -0.70041
+      ],
+      "triangles": 57
+    },
+    {
+      "id": "part-0039",
+      "name": "TopCopper~cZv8 (35)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (35):1",
+      "group": "electronics",
+      "min": [
+        -57.91809,
+        9.61005,
+        -15.11004
+      ],
+      "max": [
+        -36.20894,
+        9.61005,
+        -1.20394
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0040",
+      "name": "TopCopper~cZv8 (36)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (36):1",
+      "group": "electronics",
+      "min": [
+        -52.77008,
+        9.61005,
+        -15.11004
+      ],
+      "max": [
+        -41.67806,
+        9.61005,
+        -3.20141
+      ],
+      "triangles": 56
+    },
+    {
+      "id": "part-0041",
+      "name": "TopCopper~cZv8 (37)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (37):1",
+      "group": "electronics",
+      "min": [
+        -50.19716,
+        9.61005,
+        -4.00789
+      ],
+      "max": [
+        -49.11207,
+        9.61005,
+        -3.20141
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0042",
+      "name": "TopCopper~cZv8 (38)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (38):1",
+      "group": "electronics",
+      "min": [
+        -50.05944,
+        9.61005,
+        -5.90152
+      ],
+      "max": [
+        -49.11207,
+        9.61005,
+        -4.70814
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0043",
+      "name": "TopCopper~cZv8 (39)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (39):1",
+      "group": "electronics",
+      "min": [
+        -53.45568,
+        9.61005,
+        -22.73903
+      ],
+      "max": [
+        -51.90607,
+        9.61005,
+        -4.70814
+      ],
+      "triangles": 39
+    },
+    {
+      "id": "part-0044",
+      "name": "TopCopper~cZv8 (40)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (40):1",
+      "group": "electronics",
+      "min": [
+        -52.83808,
+        9.61005,
+        -34.17767
+      ],
+      "max": [
+        -24.65192,
+        9.61005,
+        -4.80414
+      ],
+      "triangles": 102
+    },
+    {
+      "id": "part-0045",
+      "name": "TopCopper~cZv8 (41)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (41):1",
+      "group": "electronics",
+      "min": [
+        -53.20168,
+        9.61005,
+        -34.68568
+      ],
+      "max": [
+        -41.67806,
+        9.61005,
+        -4.84768
+      ],
+      "triangles": 70
+    },
+    {
+      "id": "part-0046",
+      "name": "TopCopper~cZv8 (42)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (42):1",
+      "group": "electronics",
+      "min": [
+        -55.05581,
+        9.61005,
+        -24.60179
+      ],
+      "max": [
+        -53.63348,
+        9.61005,
+        -6.29704
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0047",
+      "name": "TopCopper~cZv8 (43)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (43):1",
+      "group": "electronics",
+      "min": [
+        -50.29807,
+        9.61005,
+        -15.11004
+      ],
+      "max": [
+        -49.29807,
+        9.61005,
+        -7.11002
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0048",
+      "name": "TopCopper~cZv8 (44)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (44):1",
+      "group": "electronics",
+      "min": [
+        -52.83808,
+        9.61005,
+        -15.11004
+      ],
+      "max": [
+        -51.83807,
+        9.61005,
+        -7.11002
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0049",
+      "name": "TopCopper~cZv8 (45)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (45):1",
+      "group": "electronics",
+      "min": [
+        -55.37808,
+        9.61005,
+        -15.11004
+      ],
+      "max": [
+        -54.37808,
+        9.61005,
+        -7.11002
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0050",
+      "name": "TopCopper~cZv8 (46)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (46):1",
+      "group": "electronics",
+      "min": [
+        -45.21806,
+        9.61005,
+        -32.89008
+      ],
+      "max": [
+        -43.10108,
+        9.61005,
+        -24.89005
+      ],
+      "triangles": 49
+    },
+    {
+      "id": "part-0051",
+      "name": "TopCopper~cZv8 (47)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (47):1",
+      "group": "electronics",
+      "min": [
+        -59.64608,
+        9.61005,
+        -35.42408
+      ],
+      "max": [
+        -56.91809,
+        9.61005,
+        -24.89005
+      ],
+      "triangles": 54
+    },
+    {
+      "id": "part-0052",
+      "name": "TopCopper~cZv8 (48)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (48):1",
+      "group": "electronics",
+      "min": [
+        -36.92807,
+        9.61005,
+        -32.13987
+      ],
+      "max": [
+        -35.9611,
+        9.61005,
+        -29.81606
+      ],
+      "triangles": 26
+    },
+    {
+      "id": "part-0053",
+      "name": "TopCopper~cZv8 (49)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (49):1",
+      "group": "electronics",
+      "min": [
+        -38.39892,
+        9.61005,
+        -32.86534
+      ],
+      "max": [
+        -36.9611,
+        9.61005,
+        -29.83406
+      ],
+      "triangles": 49
+    },
+    {
+      "id": "part-0054",
+      "name": "TopCopper~cZv8 (50)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (50):1",
+      "group": "electronics",
+      "min": [
+        -43.80405,
+        9.61005,
+        -37.97208
+      ],
+      "max": [
+        -37.43613,
+        9.61005,
+        -29.83406
+      ],
+      "triangles": 91
+    },
+    {
+      "id": "part-0055",
+      "name": "TopCopper~cZv8 (51)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (51):1",
+      "group": "electronics",
+      "min": [
+        -39.09449,
+        9.61005,
+        -32.63622
+      ],
+      "max": [
+        -37.43613,
+        9.61005,
+        -30.68205
+      ],
+      "triangles": 79
+    },
+    {
+      "id": "part-0056",
+      "name": "TopCopper~cZv8 (52)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (52):1",
+      "group": "electronics",
+      "min": [
+        -36.71124,
+        9.61005,
+        -32.13987
+      ],
+      "max": [
+        -36.46123,
+        9.61005,
+        -31.43986
+      ],
+      "triangles": 2
+    },
+    {
+      "id": "part-0057",
+      "name": "TopCopper~cZv8 (53)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (53):1",
+      "group": "electronics",
+      "min": [
+        -38.03594,
+        9.61005,
+        -38.77008
+      ],
+      "max": [
+        -36.70962,
+        9.61005,
+        -33.09737
+      ],
+      "triangles": 34
+    },
+    {
+      "id": "part-0058",
+      "name": "TopCopper~cZv8 (54)",
+      "path": "3D_PCB1_2026-11-19:1+TopCopper~cZv8 (56):1+TopCopper~cZv8 (54):1",
+      "group": "electronics",
+      "min": [
+        -48.34641,
+        9.61005,
+        -39.22466
+      ],
+      "max": [
+        -42.07606,
+        9.61005,
+        -36.94611
+      ],
+      "triangles": 32
+    },
+    {
+      "id": "part-0059",
+      "name": "BottomCopper~cZv8",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8:1",
+      "group": "electronics",
+      "min": [
+        -59.74355,
+        7.99,
+        -42.24355
+      ],
+      "max": [
+        -15.25654,
+        7.99,
+        2.24346
+      ],
+      "triangles": 1183
+    },
+    {
+      "id": "part-0060",
+      "name": "BottomCopper~cZv8 (1)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (1):1",
+      "group": "electronics",
+      "min": [
+        -25.93996,
+        7.99,
+        -36.32085
+      ],
+      "max": [
+        -24.38008,
+        7.99,
+        -34.80007
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0061",
+      "name": "BottomCopper~cZv8 (2)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (2):1",
+      "group": "electronics",
+      "min": [
+        -23.42002,
+        7.99,
+        -36.40008
+      ],
+      "max": [
+        -21.82002,
+        7.99,
+        -34.80007
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0062",
+      "name": "BottomCopper~cZv8 (3)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (3):1",
+      "group": "electronics",
+      "min": [
+        -48.35809,
+        7.99,
+        -39.11311
+      ],
+      "max": [
+        -46.15809,
+        7.99,
+        -36.91311
+      ],
+      "triangles": 14
+    },
+    {
+      "id": "part-0063",
+      "name": "BottomCopper~cZv8 (4)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (4):1",
+      "group": "electronics",
+      "min": [
+        -50.8648,
+        7.99,
+        -5.42475
+      ],
+      "max": [
+        -49.69647,
+        7.99,
+        -3.37603
+      ],
+      "triangles": 41
+    },
+    {
+      "id": "part-0064",
+      "name": "BottomCopper~cZv8 (5)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (5):1",
+      "group": "electronics",
+      "min": [
+        -54.08206,
+        7.99,
+        -6.74562
+      ],
+      "max": [
+        -49.49334,
+        7.99,
+        -5.32328
+      ],
+      "triangles": 41
+    },
+    {
+      "id": "part-0065",
+      "name": "BottomCopper~cZv8 (6)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (6):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -9.42002
+      ],
+      "max": [
+        -15.801,
+        7.99,
+        -7.17234
+      ],
+      "triangles": 39
+    },
+    {
+      "id": "part-0066",
+      "name": "BottomCopper~cZv8 (7)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (7):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -9.40411
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -7.73621
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0067",
+      "name": "BottomCopper~cZv8 (8)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (8):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -11.91521
+      ],
+      "max": [
+        -15.8461,
+        7.99,
+        -9.71234
+      ],
+      "triangles": 39
+    },
+    {
+      "id": "part-0068",
+      "name": "BottomCopper~cZv8 (9)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (9):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -11.94411
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -10.27622
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0069",
+      "name": "BottomCopper~cZv8 (10)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (10):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -14.45522
+      ],
+      "max": [
+        -15.8461,
+        7.99,
+        -12.25235
+      ],
+      "triangles": 39
+    },
+    {
+      "id": "part-0070",
+      "name": "BottomCopper~cZv8 (11)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (11):1",
+      "group": "electronics",
+      "min": [
+        -50.82167,
+        7.99,
+        -13.31366
+      ],
+      "max": [
+        -20.02724,
+        7.99,
+        -12.71624
+      ],
+      "triangles": 54
+    },
+    {
+      "id": "part-0071",
+      "name": "BottomCopper~cZv8 (12)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (12):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -14.48412
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -12.81622
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0072",
+      "name": "BottomCopper~cZv8 (13)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (13):1",
+      "group": "electronics",
+      "min": [
+        -59.56912,
+        7.99,
+        -16.99522
+      ],
+      "max": [
+        -15.8461,
+        7.99,
+        -14.79235
+      ],
+      "triangles": 39
+    },
+    {
+      "id": "part-0073",
+      "name": "BottomCopper~cZv8 (14)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (14):1",
+      "group": "electronics",
+      "min": [
+        -50.82167,
+        7.99,
+        -15.85367
+      ],
+      "max": [
+        -20.02724,
+        7.99,
+        -15.25624
+      ],
+      "triangles": 69
+    },
+    {
+      "id": "part-0074",
+      "name": "BottomCopper~cZv8 (15)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (15):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -17.02412
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -15.35623
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0075",
+      "name": "BottomCopper~cZv8 (16)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (16):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -19.53523
+      ],
+      "max": [
+        -15.8461,
+        7.99,
+        -17.33236
+      ],
+      "triangles": 39
+    },
+    {
+      "id": "part-0076",
+      "name": "BottomCopper~cZv8 (17)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (17):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -19.56413
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -17.89623
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0077",
+      "name": "BottomCopper~cZv8 (18)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (18):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -22.07523
+      ],
+      "max": [
+        -15.8461,
+        7.99,
+        -19.87237
+      ],
+      "triangles": 39
+    },
+    {
+      "id": "part-0078",
+      "name": "BottomCopper~cZv8 (19)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (19):1",
+      "group": "electronics",
+      "min": [
+        -50.82167,
+        7.99,
+        -20.93368
+      ],
+      "max": [
+        -20.02724,
+        7.99,
+        -20.33625
+      ],
+      "triangles": 54
+    },
+    {
+      "id": "part-0079",
+      "name": "BottomCopper~cZv8 (20)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (20):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -22.10413
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -20.43624
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0080",
+      "name": "BottomCopper~cZv8 (21)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (21):1",
+      "group": "electronics",
+      "min": [
+        -50.82006,
+        7.99,
+        -22.20368
+      ],
+      "max": [
+        -20.02848,
+        7.99,
+        -21.60626
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0081",
+      "name": "BottomCopper~cZv8 (22)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (22):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -24.61524
+      ],
+      "max": [
+        -15.8461,
+        7.99,
+        -22.22474
+      ],
+      "triangles": 70
+    },
+    {
+      "id": "part-0082",
+      "name": "BottomCopper~cZv8 (23)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (23):1",
+      "group": "electronics",
+      "min": [
+        -50.82167,
+        7.99,
+        -23.47369
+      ],
+      "max": [
+        -20.02724,
+        7.99,
+        -22.87626
+      ],
+      "triangles": 69
+    },
+    {
+      "id": "part-0083",
+      "name": "BottomCopper~cZv8 (24)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (24):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -24.64414
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -22.97624
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0084",
+      "name": "BottomCopper~cZv8 (25)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (25):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -27.15524
+      ],
+      "max": [
+        -15.8461,
+        7.99,
+        -24.07707
+      ],
+      "triangles": 60
+    },
+    {
+      "id": "part-0085",
+      "name": "BottomCopper~cZv8 (26)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (26):1",
+      "group": "electronics",
+      "min": [
+        -50.82006,
+        7.99,
+        -24.74369
+      ],
+      "max": [
+        -20.02848,
+        7.99,
+        -24.14626
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0086",
+      "name": "BottomCopper~cZv8 (27)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (27):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -27.18414
+      ],
+      "max": [
+        -18.42856,
+        7.99,
+        -25.51625
+      ],
+      "triangles": 29
+    },
+    {
+      "id": "part-0087",
+      "name": "BottomCopper~cZv8 (28)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (28):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -29.69526
+      ],
+      "max": [
+        -15.84611,
+        7.99,
+        -27.36538
+      ],
+      "triangles": 49
+    },
+    {
+      "id": "part-0088",
+      "name": "BottomCopper~cZv8 (29)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (29):1",
+      "group": "electronics",
+      "min": [
+        -54.11904,
+        7.99,
+        -29.72414
+      ],
+      "max": [
+        -18.42857,
+        7.99,
+        -28.05625
+      ],
+      "triangles": 38
+    },
+    {
+      "id": "part-0089",
+      "name": "BottomCopper~cZv8 (30)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (30):1",
+      "group": "electronics",
+      "min": [
+        -59.56887,
+        7.99,
+        -32.23526
+      ],
+      "max": [
+        -15.84611,
+        7.99,
+        -29.90539
+      ],
+      "triangles": 49
+    },
+    {
+      "id": "part-0090",
+      "name": "BottomCopper~cZv8 (31)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (31):1",
+      "group": "electronics",
+      "min": [
+        -43.54104,
+        7.99,
+        -32.52667
+      ],
+      "max": [
+        -29.89305,
+        7.99,
+        -32.06947
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "part-0091",
+      "name": "BottomCopper~cZv8 (32)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (32):1",
+      "group": "electronics",
+      "min": [
+        -56.24107,
+        7.99,
+        -32.65367
+      ],
+      "max": [
+        -50.14522,
+        7.99,
+        -32.01463
+      ],
+      "triangles": 37
+    },
+    {
+      "id": "part-0092",
+      "name": "BottomCopper~cZv8 (33)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (33):1",
+      "group": "electronics",
+      "min": [
+        -52.69368,
+        7.99,
+        -34.14618
+      ],
+      "max": [
+        -21.82002,
+        7.99,
+        -32.26007
+      ],
+      "triangles": 140
+    },
+    {
+      "id": "part-0093",
+      "name": "BottomCopper~cZv8 (34)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (34):1",
+      "group": "electronics",
+      "min": [
+        -53.20168,
+        7.99,
+        -34.74884
+      ],
+      "max": [
+        -28.30118,
+        7.99,
+        -32.64964
+      ],
+      "triangles": 58
+    },
+    {
+      "id": "part-0094",
+      "name": "BottomCopper~cZv8 (35)",
+      "path": "3D_PCB1_2026-11-19:1+BottomCopper~cZv8 (36):1+BottomCopper~cZv8 (35):1",
+      "group": "electronics",
+      "min": [
+        -28.47997,
+        7.99,
+        -36.32085
+      ],
+      "max": [
+        -26.92008,
+        7.99,
+        -34.80007
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0095",
+      "name": "TopSilkscreen~cZv8",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8:1",
+      "group": "electronics",
+      "min": [
+        -29.53297,
+        9.62005,
+        -2.58763
+      ],
+      "max": [
+        -28.96212,
+        9.62005,
+        -2.04472
+      ],
+      "triangles": 3
+    },
+    {
+      "id": "part-0096",
+      "name": "TopSilkscreen~cZv8 (1)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (1):1",
+      "group": "electronics",
+      "min": [
+        -38.54999,
+        9.62005,
+        -2.58763
+      ],
+      "max": [
+        -37.97914,
+        9.62005,
+        -2.04472
+      ],
+      "triangles": 3
+    },
+    {
+      "id": "part-0097",
+      "name": "TopSilkscreen~cZv8 (2)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (2):1",
+      "group": "electronics",
+      "min": [
+        -33.54791,
+        9.62005,
+        -5.50099
+      ],
+      "max": [
+        -30.36703,
+        9.62005,
+        -2.70698
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0098",
+      "name": "TopSilkscreen~cZv8 (3)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (3):1",
+      "group": "electronics",
+      "min": [
+        -36.08792,
+        9.62005,
+        -2.96099
+      ],
+      "max": [
+        -32.52016,
+        9.62005,
+        -2.70698
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0099",
+      "name": "TopSilkscreen~cZv8 (4)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (4):1",
+      "group": "electronics",
+      "min": [
+        -24.53089,
+        9.62005,
+        -5.50099
+      ],
+      "max": [
+        -21.35001,
+        9.62005,
+        -2.70698
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0100",
+      "name": "TopSilkscreen~cZv8 (5)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (5):1",
+      "group": "electronics",
+      "min": [
+        -29.22403,
+        9.62005,
+        -5.50099
+      ],
+      "max": [
+        -26.04315,
+        9.62005,
+        -2.70698
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0101",
+      "name": "TopSilkscreen~cZv8 (6)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (6):1",
+      "group": "electronics",
+      "min": [
+        -27.07089,
+        9.62005,
+        -2.96099
+      ],
+      "max": [
+        -23.50315,
+        9.62005,
+        -2.70698
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0102",
+      "name": "TopSilkscreen~cZv8 (7)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (7):1",
+      "group": "electronics",
+      "min": [
+        -38.24104,
+        9.62005,
+        -5.50099
+      ],
+      "max": [
+        -35.06017,
+        9.62005,
+        -2.70698
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0103",
+      "name": "TopSilkscreen~cZv8 (8)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (8):1",
+      "group": "electronics",
+      "min": [
+        -50.28087,
+        9.62005,
+        -3.99779
+      ],
+      "max": [
+        -48.80726,
+        9.62005,
+        -2.89672
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0104",
+      "name": "TopSilkscreen~cZv8 (9)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (9):1",
+      "group": "electronics",
+      "min": [
+        -51.42641,
+        9.62005,
+        -3.48346
+      ],
+      "max": [
+        -50.62386,
+        9.62005,
+        -2.89672
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0105",
+      "name": "TopSilkscreen~cZv8 (10)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (10):1",
+      "group": "electronics",
+      "min": [
+        -53.07488,
+        9.62005,
+        -3.99779
+      ],
+      "max": [
+        -51.60127,
+        9.62005,
+        -2.89672
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0106",
+      "name": "TopSilkscreen~cZv8 (11)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (11):1",
+      "group": "electronics",
+      "min": [
+        -54.22042,
+        9.62005,
+        -3.48346
+      ],
+      "max": [
+        -53.41787,
+        9.62005,
+        -2.89672
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0107",
+      "name": "TopSilkscreen~cZv8 (12)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (12):1",
+      "group": "electronics",
+      "min": [
+        -51.42641,
+        9.62005,
+        -4.19118
+      ],
+      "max": [
+        -50.62377,
+        9.62005,
+        -3.63332
+      ],
+      "triangles": 105
+    },
+    {
+      "id": "part-0108",
+      "name": "TopSilkscreen~cZv8 (13)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (13):1",
+      "group": "electronics",
+      "min": [
+        -54.22563,
+        9.62005,
+        -4.21753
+      ],
+      "max": [
+        -53.41257,
+        9.62005,
+        -3.63332
+      ],
+      "triangles": 122
+    },
+    {
+      "id": "part-0109",
+      "name": "TopSilkscreen~cZv8 (14)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (14):1",
+      "group": "electronics",
+      "min": [
+        -50.28087,
+        9.62005,
+        -5.8193
+      ],
+      "max": [
+        -48.80726,
+        9.62005,
+        -4.71824
+      ],
+      "triangles": 20
+    },
+    {
+      "id": "part-0110",
+      "name": "TopSilkscreen~cZv8 (15)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (15):1",
+      "group": "electronics",
+      "min": [
+        -53.07488,
+        9.62005,
+        -5.8193
+      ],
+      "max": [
+        -51.60127,
+        9.62005,
+        -4.71824
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0111",
+      "name": "TopSilkscreen~cZv8 (16)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (16):1",
+      "group": "electronics",
+      "min": [
+        -21.72334,
+        9.62005,
+        -7.6353
+      ],
+      "max": [
+        -20.93091,
+        9.62005,
+        -7.17302
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0112",
+      "name": "TopSilkscreen~cZv8 (17)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (17):1",
+      "group": "electronics",
+      "min": [
+        -20.58801,
+        9.62005,
+        -32.82707
+      ],
+      "max": [
+        -15.254,
+        9.62005,
+        -7.17302
+      ],
+      "triangles": 31
+    },
+    {
+      "id": "part-0113",
+      "name": "TopSilkscreen~cZv8 (18)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (18):1",
+      "group": "electronics",
+      "min": [
+        -18.73381,
+        9.62005,
+        -31.32316
+      ],
+      "max": [
+        -18.15287,
+        9.62005,
+        -30.51753
+      ],
+      "triangles": 73
+    },
+    {
+      "id": "part-0114",
+      "name": "TopSilkscreen~cZv8 (19)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (19):1",
+      "group": "electronics",
+      "min": [
+        -17.99975,
+        9.62005,
+        -31.30996
+      ],
+      "max": [
+        -17.41301,
+        9.62005,
+        -30.52774
+      ],
+      "triangles": 18
+    },
+    {
+      "id": "part-0115",
+      "name": "TopSilkscreen~cZv8 (20)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (20):1",
+      "group": "electronics",
+      "min": [
+        -28.47855,
+        9.62005,
+        -8.15017
+      ],
+      "max": [
+        -27.89897,
+        9.62005,
+        -7.34997
+      ],
+      "triangles": 61
+    },
+    {
+      "id": "part-0116",
+      "name": "TopSilkscreen~cZv8 (21)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (21):1",
+      "group": "electronics",
+      "min": [
+        -37.95254,
+        9.62005,
+        -8.14968
+      ],
+      "max": [
+        -37.39468,
+        9.62005,
+        -7.34704
+      ],
+      "triangles": 105
+    },
+    {
+      "id": "part-0117",
+      "name": "TopSilkscreen~cZv8 (22)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (22):1",
+      "group": "electronics",
+      "min": [
+        -29.54766,
+        9.62005,
+        -8.13947
+      ],
+      "max": [
+        -29.08538,
+        9.62005,
+        -7.34704
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0118",
+      "name": "TopSilkscreen~cZv8 (23)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (23):1",
+      "group": "electronics",
+      "min": [
+        -28.9349,
+        9.62005,
+        -8.14908
+      ],
+      "max": [
+        -28.63072,
+        9.62005,
+        -7.35725
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0119",
+      "name": "TopSilkscreen~cZv8 (24)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (24):1",
+      "group": "electronics",
+      "min": [
+        -38.56468,
+        9.62005,
+        -8.13947
+      ],
+      "max": [
+        -38.1024,
+        9.62005,
+        -7.34704
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0120",
+      "name": "TopSilkscreen~cZv8 (25)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (25):1",
+      "group": "electronics",
+      "min": [
+        -21.73308,
+        9.62005,
+        -8.38963
+      ],
+      "max": [
+        -20.94112,
+        9.62005,
+        -7.78563
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0121",
+      "name": "TopSilkscreen~cZv8 (26)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (26):1",
+      "group": "electronics",
+      "min": [
+        -46.63691,
+        9.62005,
+        -8.69702
+      ],
+      "max": [
+        -45.33922,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0122",
+      "name": "TopSilkscreen~cZv8 (27)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (27):1",
+      "group": "electronics",
+      "min": [
+        -44.0969,
+        9.62005,
+        -8.69702
+      ],
+      "max": [
+        -42.79921,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0123",
+      "name": "TopSilkscreen~cZv8 (28)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (28):1",
+      "group": "electronics",
+      "min": [
+        -41.5569,
+        9.62005,
+        -13.77703
+      ],
+      "max": [
+        -40.65405,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0124",
+      "name": "TopSilkscreen~cZv8 (29)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (29):1",
+      "group": "electronics",
+      "min": [
+        -49.17692,
+        9.62005,
+        -8.69702
+      ],
+      "max": [
+        -47.87922,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0125",
+      "name": "TopSilkscreen~cZv8 (30)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (30):1",
+      "group": "electronics",
+      "min": [
+        -51.71692,
+        9.62005,
+        -8.69702
+      ],
+      "max": [
+        -50.41923,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0126",
+      "name": "TopSilkscreen~cZv8 (31)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (31):1",
+      "group": "electronics",
+      "min": [
+        -54.25693,
+        9.62005,
+        -8.69702
+      ],
+      "max": [
+        -52.95923,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0127",
+      "name": "TopSilkscreen~cZv8 (32)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (32):1",
+      "group": "electronics",
+      "min": [
+        -56.79693,
+        9.62005,
+        -8.69702
+      ],
+      "max": [
+        -55.49923,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0128",
+      "name": "TopSilkscreen~cZv8 (33)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (33):1",
+      "group": "electronics",
+      "min": [
+        -59.06909,
+        9.62005,
+        -13.77703
+      ],
+      "max": [
+        -58.03924,
+        9.62005,
+        -8.44302
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0129",
+      "name": "TopSilkscreen~cZv8 (34)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (34):1",
+      "group": "electronics",
+      "min": [
+        -36.40328,
+        9.62005,
+        -9.37432
+      ],
+      "max": [
+        -35.82929,
+        9.62005,
+        -8.57168
+      ],
+      "triangles": 65
+    },
+    {
+      "id": "part-0130",
+      "name": "TopSilkscreen~cZv8 (35)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (35):1",
+      "group": "electronics",
+      "min": [
+        -35.67943,
+        9.62005,
+        -9.36411
+      ],
+      "max": [
+        -35.37525,
+        9.62005,
+        -8.57228
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0131",
+      "name": "TopSilkscreen~cZv8 (36)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (36):1",
+      "group": "electronics",
+      "min": [
+        -35.22477,
+        9.62005,
+        -9.37424
+      ],
+      "max": [
+        -34.63802,
+        9.62005,
+        -8.57168
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0132",
+      "name": "TopSilkscreen~cZv8 (37)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (37):1",
+      "group": "electronics",
+      "min": [
+        -27.39647,
+        9.62005,
+        -9.37731
+      ],
+      "max": [
+        -26.81553,
+        9.62005,
+        -8.57168
+      ],
+      "triangles": 65
+    },
+    {
+      "id": "part-0133",
+      "name": "TopSilkscreen~cZv8 (38)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (38):1",
+      "group": "electronics",
+      "min": [
+        -26.66241,
+        9.62005,
+        -9.36411
+      ],
+      "max": [
+        -26.35823,
+        9.62005,
+        -8.57228
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0134",
+      "name": "TopSilkscreen~cZv8 (39)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (39):1",
+      "group": "electronics",
+      "min": [
+        -26.20775,
+        9.62005,
+        -9.37424
+      ],
+      "max": [
+        -25.621,
+        9.62005,
+        -8.57168
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0135",
+      "name": "TopSilkscreen~cZv8 (40)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (40):1",
+      "group": "electronics",
+      "min": [
+        -37.5606,
+        9.62005,
+        -11.19083
+      ],
+      "max": [
+        -36.45954,
+        9.62005,
+        -9.71722
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0136",
+      "name": "TopSilkscreen~cZv8 (41)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (41):1",
+      "group": "electronics",
+      "min": [
+        -35.74012,
+        9.62005,
+        -11.53324
+      ],
+      "max": [
+        -34.63802,
+        9.62005,
+        -9.71722
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0137",
+      "name": "TopSilkscreen~cZv8 (42)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (42):1",
+      "group": "electronics",
+      "min": [
+        -28.54359,
+        9.62005,
+        -11.19083
+      ],
+      "max": [
+        -27.44252,
+        9.62005,
+        -9.71722
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0138",
+      "name": "TopSilkscreen~cZv8 (43)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (43):1",
+      "group": "electronics",
+      "min": [
+        -26.72208,
+        9.62005,
+        -11.19083
+      ],
+      "max": [
+        -25.621,
+        9.62005,
+        -9.71722
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0139",
+      "name": "TopSilkscreen~cZv8 (44)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (44):1",
+      "group": "electronics",
+      "min": [
+        -36.43376,
+        9.62005,
+        -11.52312
+      ],
+      "max": [
+        -35.82976,
+        9.62005,
+        -10.73115
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0140",
+      "name": "TopSilkscreen~cZv8 (45)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (45):1",
+      "group": "electronics",
+      "min": [
+        -28.54359,
+        9.62005,
+        -13.34983
+      ],
+      "max": [
+        -27.24355,
+        9.62005,
+        -11.21349
+      ],
+      "triangles": 87
+    },
+    {
+      "id": "part-0141",
+      "name": "TopSilkscreen~cZv8 (46)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (46):1",
+      "group": "electronics",
+      "min": [
+        -27.09042,
+        9.62005,
+        -12.00592
+      ],
+      "max": [
+        -26.78625,
+        9.62005,
+        -11.21409
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0142",
+      "name": "TopSilkscreen~cZv8 (47)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (47):1",
+      "group": "electronics",
+      "min": [
+        -26.72208,
+        9.62005,
+        -13.34983
+      ],
+      "max": [
+        -25.621,
+        9.62005,
+        -11.21349
+      ],
+      "triangles": 67
+    },
+    {
+      "id": "part-0143",
+      "name": "TopSilkscreen~cZv8 (48)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (48):1",
+      "group": "electronics",
+      "min": [
+        -35.73909,
+        9.62005,
+        -13.34983
+      ],
+      "max": [
+        -34.63802,
+        9.62005,
+        -11.87623
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0144",
+      "name": "TopSilkscreen~cZv8 (49)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (49):1",
+      "group": "electronics",
+      "min": [
+        -37.5606,
+        9.62005,
+        -13.34983
+      ],
+      "max": [
+        -36.45954,
+        9.62005,
+        -11.87623
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0145",
+      "name": "TopSilkscreen~cZv8 (50)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (50):1",
+      "group": "electronics",
+      "min": [
+        -46.63691,
+        9.62005,
+        -13.88293
+      ],
+      "max": [
+        -45.33922,
+        9.62005,
+        -13.12113
+      ],
+      "triangles": 45
+    },
+    {
+      "id": "part-0146",
+      "name": "TopSilkscreen~cZv8 (51)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (51):1",
+      "group": "electronics",
+      "min": [
+        -44.0969,
+        9.62005,
+        -13.77703
+      ],
+      "max": [
+        -42.79921,
+        9.62005,
+        -13.52303
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0147",
+      "name": "TopSilkscreen~cZv8 (52)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (52):1",
+      "group": "electronics",
+      "min": [
+        -56.79693,
+        9.62005,
+        -13.77703
+      ],
+      "max": [
+        -55.49923,
+        9.62005,
+        -13.52303
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0148",
+      "name": "TopSilkscreen~cZv8 (53)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (53):1",
+      "group": "electronics",
+      "min": [
+        -49.17692,
+        9.62005,
+        -13.77703
+      ],
+      "max": [
+        -47.87922,
+        9.62005,
+        -13.52303
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0149",
+      "name": "TopSilkscreen~cZv8 (54)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (54):1",
+      "group": "electronics",
+      "min": [
+        -51.71692,
+        9.62005,
+        -13.77703
+      ],
+      "max": [
+        -50.41923,
+        9.62005,
+        -13.52303
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0150",
+      "name": "TopSilkscreen~cZv8 (55)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (55):1",
+      "group": "electronics",
+      "min": [
+        -54.25693,
+        9.62005,
+        -13.77703
+      ],
+      "max": [
+        -52.95923,
+        9.62005,
+        -13.52303
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0151",
+      "name": "TopSilkscreen~cZv8 (56)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (56):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -14.53825
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -14.00505
+      ],
+      "triangles": 80
+    },
+    {
+      "id": "part-0152",
+      "name": "TopSilkscreen~cZv8 (57)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (57):1",
+      "group": "electronics",
+      "min": [
+        -58.96362,
+        9.62005,
+        -14.90842
+      ],
+      "max": [
+        -58.24085,
+        9.62005,
+        -14.22103
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0153",
+      "name": "TopSilkscreen~cZv8 (58)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (58):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -15.14277
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -14.66043
+      ],
+      "triangles": 56
+    },
+    {
+      "id": "part-0154",
+      "name": "TopSilkscreen~cZv8 (59)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (59):1",
+      "group": "electronics",
+      "min": [
+        -29.53297,
+        9.62005,
+        -15.79566
+      ],
+      "max": [
+        -28.96212,
+        9.62005,
+        -15.25274
+      ],
+      "triangles": 3
+    },
+    {
+      "id": "part-0155",
+      "name": "TopSilkscreen~cZv8 (60)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (60):1",
+      "group": "electronics",
+      "min": [
+        -38.54999,
+        9.62005,
+        -15.79566
+      ],
+      "max": [
+        -37.97914,
+        9.62005,
+        -15.25274
+      ],
+      "triangles": 3
+    },
+    {
+      "id": "part-0156",
+      "name": "TopSilkscreen~cZv8 (61)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (61):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -15.7727
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -15.2649
+      ],
+      "triangles": 62
+    },
+    {
+      "id": "part-0157",
+      "name": "TopSilkscreen~cZv8 (62)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (62):1",
+      "group": "electronics",
+      "min": [
+        -58.45695,
+        9.62005,
+        -23.53505
+      ],
+      "max": [
+        -50.81407,
+        9.62005,
+        -15.48714
+      ],
+      "triangles": 504
+    },
+    {
+      "id": "part-0158",
+      "name": "TopSilkscreen~cZv8 (63)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (63):1",
+      "group": "electronics",
+      "min": [
+        -59.06909,
+        9.62005,
+        -16.27957
+      ],
+      "max": [
+        -58.60681,
+        9.62005,
+        -15.48714
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0159",
+      "name": "TopSilkscreen~cZv8 (64)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (64):1",
+      "group": "electronics",
+      "min": [
+        -50.36182,
+        9.62005,
+        -24.03876
+      ],
+      "max": [
+        -47.25806,
+        9.62005,
+        -15.66104
+      ],
+      "triangles": 1309
+    },
+    {
+      "id": "part-0160",
+      "name": "TopSilkscreen~cZv8 (65)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (65):1",
+      "group": "electronics",
+      "min": [
+        -48.84573,
+        9.62005,
+        -17.46691
+      ],
+      "max": [
+        -48.52823,
+        9.62005,
+        -17.22677
+      ],
+      "triangles": 64
+    },
+    {
+      "id": "part-0161",
+      "name": "TopSilkscreen~cZv8 (66)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (66):1",
+      "group": "electronics",
+      "min": [
+        -48.84458,
+        9.62005,
+        -17.93566
+      ],
+      "max": [
+        -48.52823,
+        9.62005,
+        -17.7163
+      ],
+      "triangles": 54
+    },
+    {
+      "id": "part-0162",
+      "name": "TopSilkscreen~cZv8 (67)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (67):1",
+      "group": "electronics",
+      "min": [
+        -48.84573,
+        9.62005,
+        -19.77832
+      ],
+      "max": [
+        -48.52823,
+        9.62005,
+        -19.53817
+      ],
+      "triangles": 66
+    },
+    {
+      "id": "part-0163",
+      "name": "TopSilkscreen~cZv8 (68)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (68):1",
+      "group": "electronics",
+      "min": [
+        -48.84573,
+        9.62005,
+        -20.72274
+      ],
+      "max": [
+        -48.52708,
+        9.62005,
+        -20.48259
+      ],
+      "triangles": 71
+    },
+    {
+      "id": "part-0164",
+      "name": "TopSilkscreen~cZv8 (69)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (69):1",
+      "group": "electronics",
+      "min": [
+        -48.84573,
+        9.62005,
+        -22.22134
+      ],
+      "max": [
+        -48.52823,
+        9.62005,
+        -21.98119
+      ],
+      "triangles": 67
+    },
+    {
+      "id": "part-0165",
+      "name": "TopSilkscreen~cZv8 (70)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (70):1",
+      "group": "electronics",
+      "min": [
+        -46.41631,
+        9.62005,
+        -16.14516
+      ],
+      "max": [
+        -45.67156,
+        9.62005,
+        -15.89828
+      ],
+      "triangles": 28
+    },
+    {
+      "id": "part-0166",
+      "name": "TopSilkscreen~cZv8 (71)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (71):1",
+      "group": "electronics",
+      "min": [
+        -36.08792,
+        9.62005,
+        -16.16901
+      ],
+      "max": [
+        -32.52016,
+        9.62005,
+        -15.91501
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0167",
+      "name": "TopSilkscreen~cZv8 (72)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (72):1",
+      "group": "electronics",
+      "min": [
+        -33.54791,
+        9.62005,
+        -18.70902
+      ],
+      "max": [
+        -30.36703,
+        9.62005,
+        -15.91501
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0168",
+      "name": "TopSilkscreen~cZv8 (73)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (73):1",
+      "group": "electronics",
+      "min": [
+        -24.53089,
+        9.62005,
+        -18.70902
+      ],
+      "max": [
+        -21.35001,
+        9.62005,
+        -15.91501
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0169",
+      "name": "TopSilkscreen~cZv8 (74)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (74):1",
+      "group": "electronics",
+      "min": [
+        -29.22403,
+        9.62005,
+        -18.70902
+      ],
+      "max": [
+        -26.04315,
+        9.62005,
+        -15.91501
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0170",
+      "name": "TopSilkscreen~cZv8 (75)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (75):1",
+      "group": "electronics",
+      "min": [
+        -27.07089,
+        9.62005,
+        -16.16901
+      ],
+      "max": [
+        -23.50315,
+        9.62005,
+        -15.91501
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0171",
+      "name": "TopSilkscreen~cZv8 (76)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (76):1",
+      "group": "electronics",
+      "min": [
+        -38.24104,
+        9.62005,
+        -18.70902
+      ],
+      "max": [
+        -35.06017,
+        9.62005,
+        -15.91501
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0172",
+      "name": "TopSilkscreen~cZv8 (77)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (77):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -16.77508
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -16.27074
+      ],
+      "triangles": 66
+    },
+    {
+      "id": "part-0173",
+      "name": "TopSilkscreen~cZv8 (78)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (78):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -17.43386
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -16.90066
+      ],
+      "triangles": 80
+    },
+    {
+      "id": "part-0174",
+      "name": "TopSilkscreen~cZv8 (79)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (79):1",
+      "group": "electronics",
+      "min": [
+        -46.21585,
+        9.62005,
+        -18.05557
+      ],
+      "max": [
+        -45.66553,
+        9.62005,
+        -17.56419
+      ],
+      "triangles": 11
+    },
+    {
+      "id": "part-0175",
+      "name": "TopSilkscreen~cZv8 (80)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (80):1",
+      "group": "electronics",
+      "min": [
+        -46.39436,
+        9.62005,
+        -18.7309
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -18.1859
+      ],
+      "triangles": 63
+    },
+    {
+      "id": "part-0176",
+      "name": "TopSilkscreen~cZv8 (81)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (81):1",
+      "group": "electronics",
+      "min": [
+        -46.38076,
+        9.62005,
+        -19.94338
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -19.43558
+      ],
+      "triangles": 59
+    },
+    {
+      "id": "part-0177",
+      "name": "TopSilkscreen~cZv8 (82)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (82):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -20.57331
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -20.06551
+      ],
+      "triangles": 61
+    },
+    {
+      "id": "part-0178",
+      "name": "TopSilkscreen~cZv8 (83)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (83):1",
+      "group": "electronics",
+      "min": [
+        -32.55194,
+        9.62005,
+        -21.10278
+      ],
+      "max": [
+        -31.7493,
+        9.62005,
+        -20.48824
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0179",
+      "name": "TopSilkscreen~cZv8 (84)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (84):1",
+      "group": "electronics",
+      "min": [
+        -31.4064,
+        9.62005,
+        -28.11544
+      ],
+      "max": [
+        -28.35132,
+        9.62005,
+        -20.54986
+      ],
+      "triangles": 186
+    },
+    {
+      "id": "part-0180",
+      "name": "TopSilkscreen~cZv8 (85)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (85):1",
+      "group": "electronics",
+      "min": [
+        -37.94233,
+        9.62005,
+        -21.35771
+      ],
+      "max": [
+        -37.37029,
+        9.62005,
+        -20.5553
+      ],
+      "triangles": 11
+    },
+    {
+      "id": "part-0181",
+      "name": "TopSilkscreen~cZv8 (86)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (86):1",
+      "group": "electronics",
+      "min": [
+        -38.56468,
+        9.62005,
+        -21.3475
+      ],
+      "max": [
+        -38.1024,
+        9.62005,
+        -20.55507
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0182",
+      "name": "TopSilkscreen~cZv8 (87)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (87):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -21.17783
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -20.69549
+      ],
+      "triangles": 56
+    },
+    {
+      "id": "part-0183",
+      "name": "TopSilkscreen~cZv8 (88)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (88):1",
+      "group": "electronics",
+      "min": [
+        -27.4126,
+        9.62005,
+        -28.11544
+      ],
+      "max": [
+        -24.50165,
+        9.62005,
+        -21.21069
+      ],
+      "triangles": 21
+    },
+    {
+      "id": "part-0184",
+      "name": "TopSilkscreen~cZv8 (89)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (89):1",
+      "group": "electronics",
+      "min": [
+        -32.55134,
+        9.62005,
+        -21.56495
+      ],
+      "max": [
+        -31.75951,
+        9.62005,
+        -21.26077
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0185",
+      "name": "TopSilkscreen~cZv8 (90)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (90):1",
+      "group": "electronics",
+      "min": [
+        -46.41631,
+        9.62005,
+        -21.55029
+      ],
+      "max": [
+        -45.67156,
+        9.62005,
+        -21.30341
+      ],
+      "triangles": 28
+    },
+    {
+      "id": "part-0186",
+      "name": "TopSilkscreen~cZv8 (91)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (91):1",
+      "group": "electronics",
+      "min": [
+        -29.57102,
+        9.62005,
+        -22.35306
+      ],
+      "max": [
+        -29.37303,
+        9.62005,
+        -21.56106
+      ],
+      "triangles": 2
+    },
+    {
+      "id": "part-0187",
+      "name": "TopSilkscreen~cZv8 (92)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (92):1",
+      "group": "electronics",
+      "min": [
+        -34.37907,
+        9.62005,
+        -22.98377
+      ],
+      "max": [
+        -32.70541,
+        9.62005,
+        -21.63703
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0188",
+      "name": "TopSilkscreen~cZv8 (93)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (93):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -22.18367
+      ],
+      "max": [
+        -45.48016,
+        9.62005,
+        -21.67587
+      ],
+      "triangles": 73
+    },
+    {
+      "id": "part-0189",
+      "name": "TopSilkscreen~cZv8 (94)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (94):1",
+      "group": "electronics",
+      "min": [
+        -32.55194,
+        9.62005,
+        -22.27267
+      ],
+      "max": [
+        -31.7493,
+        9.62005,
+        -21.71481
+      ],
+      "triangles": 105
+    },
+    {
+      "id": "part-0190",
+      "name": "TopSilkscreen~cZv8 (95)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (95):1",
+      "group": "electronics",
+      "min": [
+        -46.21656,
+        9.62005,
+        -22.78819
+      ],
+      "max": [
+        -45.67156,
+        9.62005,
+        -22.30579
+      ],
+      "triangles": 31
+    },
+    {
+      "id": "part-0191",
+      "name": "TopSilkscreen~cZv8 (96)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (96):1",
+      "group": "electronics",
+      "min": [
+        -32.3591,
+        9.62005,
+        -23.16752
+      ],
+      "max": [
+        -31.5589,
+        9.62005,
+        -22.58793
+      ],
+      "triangles": 61
+    },
+    {
+      "id": "part-0192",
+      "name": "TopSilkscreen~cZv8 (97)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (97):1",
+      "group": "electronics",
+      "min": [
+        -34.37861,
+        9.62005,
+        -24.67097
+      ],
+      "max": [
+        -32.70493,
+        9.62005,
+        -23.32425
+      ],
+      "triangles": 28
+    },
+    {
+      "id": "part-0193",
+      "name": "TopSilkscreen~cZv8 (98)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (98):1",
+      "group": "electronics",
+      "min": [
+        -32.36203,
+        9.62005,
+        -23.90388
+      ],
+      "max": [
+        -31.55939,
+        9.62005,
+        -23.32989
+      ],
+      "triangles": 65
+    },
+    {
+      "id": "part-0194",
+      "name": "TopSilkscreen~cZv8 (99)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (99):1",
+      "group": "electronics",
+      "min": [
+        -46.38076,
+        9.62005,
+        -23.98707
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -23.47927
+      ],
+      "triangles": 59
+    },
+    {
+      "id": "part-0195",
+      "name": "TopSilkscreen~cZv8 (100)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (100):1",
+      "group": "electronics",
+      "min": [
+        -40.98933,
+        9.62005,
+        -24.51295
+      ],
+      "max": [
+        -40.52705,
+        9.62005,
+        -23.72052
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0196",
+      "name": "TopSilkscreen~cZv8 (101)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (101):1",
+      "group": "electronics",
+      "min": [
+        -41.72339,
+        9.62005,
+        -24.51594
+      ],
+      "max": [
+        -41.14245,
+        9.62005,
+        -23.71031
+      ],
+      "triangles": 65
+    },
+    {
+      "id": "part-0197",
+      "name": "TopSilkscreen~cZv8 (102)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (102):1",
+      "group": "electronics",
+      "min": [
+        -32.36203,
+        9.62005,
+        -24.67579
+      ],
+      "max": [
+        -31.55939,
+        9.62005,
+        -24.06125
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0198",
+      "name": "TopSilkscreen~cZv8 (103)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (103):1",
+      "group": "electronics",
+      "min": [
+        -46.21585,
+        9.62005,
+        -24.63419
+      ],
+      "max": [
+        -45.48016,
+        9.62005,
+        -24.12255
+      ],
+      "triangles": 30
+    },
+    {
+      "id": "part-0199",
+      "name": "TopSilkscreen~cZv8 (104)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (104):1",
+      "group": "electronics",
+      "min": [
+        -46.39436,
+        9.62005,
+        -25.34852
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -24.76451
+      ],
+      "triangles": 91
+    },
+    {
+      "id": "part-0200",
+      "name": "TopSilkscreen~cZv8 (105)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (105):1",
+      "group": "electronics",
+      "min": [
+        -41.35529,
+        9.62005,
+        -25.70649
+      ],
+      "max": [
+        -40.63252,
+        9.62005,
+        -25.01909
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0201",
+      "name": "TopSilkscreen~cZv8 (106)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (106):1",
+      "group": "electronics",
+      "min": [
+        -46.39436,
+        9.62005,
+        -26.02836
+      ],
+      "max": [
+        -45.65796,
+        9.62005,
+        -25.47151
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0202",
+      "name": "TopSilkscreen~cZv8 (107)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (107):1",
+      "group": "electronics",
+      "min": [
+        -46.63691,
+        9.62005,
+        -26.60836
+      ],
+      "max": [
+        -45.33922,
+        9.62005,
+        -26.15136
+      ],
+      "triangles": 36
+    },
+    {
+      "id": "part-0203",
+      "name": "TopSilkscreen~cZv8 (108)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (108):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        9.62005,
+        -31.63664
+      ],
+      "max": [
+        -58.03924,
+        9.62005,
+        -26.22306
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0204",
+      "name": "TopSilkscreen~cZv8 (109)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (109):1",
+      "group": "electronics",
+      "min": [
+        -56.79693,
+        9.62005,
+        -26.47706
+      ],
+      "max": [
+        -55.49923,
+        9.62005,
+        -26.22306
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0205",
+      "name": "TopSilkscreen~cZv8 (110)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (110):1",
+      "group": "electronics",
+      "min": [
+        -49.17692,
+        9.62005,
+        -26.47706
+      ],
+      "max": [
+        -47.87922,
+        9.62005,
+        -26.22306
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0206",
+      "name": "TopSilkscreen~cZv8 (111)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (111):1",
+      "group": "electronics",
+      "min": [
+        -44.0969,
+        9.62005,
+        -26.47706
+      ],
+      "max": [
+        -42.79921,
+        9.62005,
+        -26.22306
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0207",
+      "name": "TopSilkscreen~cZv8 (112)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (112):1",
+      "group": "electronics",
+      "min": [
+        -41.5569,
+        9.62005,
+        -31.55707
+      ],
+      "max": [
+        -40.52705,
+        9.62005,
+        -26.22306
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0208",
+      "name": "TopSilkscreen~cZv8 (113)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (113):1",
+      "group": "electronics",
+      "min": [
+        -54.25693,
+        9.62005,
+        -26.47706
+      ],
+      "max": [
+        -52.95923,
+        9.62005,
+        -26.22306
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0209",
+      "name": "TopSilkscreen~cZv8 (171)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (171):1",
+      "group": "electronics",
+      "min": [
+        -51.71692,
+        9.62005,
+        -26.47706
+      ],
+      "max": [
+        -50.41923,
+        9.62005,
+        -26.22306
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0210",
+      "name": "TopSilkscreen~cZv8 (114)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (114):1",
+      "group": "electronics",
+      "min": [
+        -30.13203,
+        9.62005,
+        -27.76507
+      ],
+      "max": [
+        -28.81204,
+        9.62005,
+        -26.97308
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0211",
+      "name": "TopSilkscreen~cZv8 (115)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (115):1",
+      "group": "electronics",
+      "min": [
+        -35.65776,
+        9.62005,
+        -31.10269
+      ],
+      "max": [
+        -34.31102,
+        9.62005,
+        -29.42903
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0212",
+      "name": "TopSilkscreen~cZv8 (116)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (116):1",
+      "group": "electronics",
+      "min": [
+        -38.38883,
+        9.62005,
+        -31.37078
+      ],
+      "max": [
+        -35.99824,
+        9.62005,
+        -29.42949
+      ],
+      "triangles": 48
+    },
+    {
+      "id": "part-0213",
+      "name": "TopSilkscreen~cZv8 (117)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (117):1",
+      "group": "electronics",
+      "min": [
+        -40.21034,
+        9.62005,
+        -31.00287
+      ],
+      "max": [
+        -39.10927,
+        9.62005,
+        -29.52926
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0214",
+      "name": "TopSilkscreen~cZv8 (118)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (118):1",
+      "group": "electronics",
+      "min": [
+        -56.79693,
+        9.62005,
+        -31.55707
+      ],
+      "max": [
+        -55.49923,
+        9.62005,
+        -31.30307
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0215",
+      "name": "TopSilkscreen~cZv8 (119)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (119):1",
+      "group": "electronics",
+      "min": [
+        -49.17692,
+        9.62005,
+        -31.55707
+      ],
+      "max": [
+        -47.87922,
+        9.62005,
+        -31.30307
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0216",
+      "name": "TopSilkscreen~cZv8 (120)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (120):1",
+      "group": "electronics",
+      "min": [
+        -44.0969,
+        9.62005,
+        -31.55707
+      ],
+      "max": [
+        -42.79921,
+        9.62005,
+        -31.30307
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0217",
+      "name": "TopSilkscreen~cZv8 (172)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (172):1",
+      "group": "electronics",
+      "min": [
+        -46.63691,
+        9.62005,
+        -31.55707
+      ],
+      "max": [
+        -45.33922,
+        9.62005,
+        -31.30307
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0218",
+      "name": "TopSilkscreen~cZv8 (173)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (173):1",
+      "group": "electronics",
+      "min": [
+        -54.25693,
+        9.62005,
+        -31.55707
+      ],
+      "max": [
+        -52.95923,
+        9.62005,
+        -31.30307
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0219",
+      "name": "TopSilkscreen~cZv8 (121)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (121):1",
+      "group": "electronics",
+      "min": [
+        -51.71692,
+        9.62005,
+        -31.55707
+      ],
+      "max": [
+        -50.41923,
+        9.62005,
+        -31.30307
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0220",
+      "name": "TopSilkscreen~cZv8 (122)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (122):1",
+      "group": "electronics",
+      "min": [
+        -39.47312,
+        9.62005,
+        -32.14781
+      ],
+      "max": [
+        -39.16894,
+        9.62005,
+        -31.35598
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0221",
+      "name": "TopSilkscreen~cZv8 (123)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (123):1",
+      "group": "electronics",
+      "min": [
+        -40.21034,
+        9.62005,
+        -32.14841
+      ],
+      "max": [
+        -39.6236,
+        9.62005,
+        -31.34586
+      ],
+      "triangles": 51
+    },
+    {
+      "id": "part-0222",
+      "name": "TopSilkscreen~cZv8 (124)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (124):1",
+      "group": "electronics",
+      "min": [
+        -36.57461,
+        9.62005,
+        -32.24872
+      ],
+      "max": [
+        -35.99368,
+        9.62005,
+        -31.44309
+      ],
+      "triangles": 65
+    },
+    {
+      "id": "part-0223",
+      "name": "TopSilkscreen~cZv8 (174)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (174):1",
+      "group": "electronics",
+      "min": [
+        -37.34978,
+        9.62005,
+        -32.24872
+      ],
+      "max": [
+        -36.73524,
+        9.62005,
+        -31.44608
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0224",
+      "name": "TopSilkscreen~cZv8 (125)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (125):1",
+      "group": "electronics",
+      "min": [
+        -37.96307,
+        9.62005,
+        -31.90099
+      ],
+      "max": [
+        -37.33226,
+        9.62005,
+        -31.49522
+      ],
+      "triangles": 11
+    },
+    {
+      "id": "part-0225",
+      "name": "TopSilkscreen~cZv8 (126)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (126):1",
+      "group": "electronics",
+      "min": [
+        -35.33996,
+        9.62005,
+        -31.90099
+      ],
+      "max": [
+        -34.70907,
+        9.62005,
+        -31.49522
+      ],
+      "triangles": 11
+    },
+    {
+      "id": "part-0226",
+      "name": "TopSilkscreen~cZv8 (127)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (127):1",
+      "group": "electronics",
+      "min": [
+        -29.09703,
+        9.62005,
+        -39.53708
+      ],
+      "max": [
+        -21.22301,
+        9.62005,
+        -31.66307
+      ],
+      "triangles": 44
+    },
+    {
+      "id": "part-0227",
+      "name": "TopSilkscreen~cZv8 (128)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (128):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        9.62005,
+        -33.62291
+      ],
+      "max": [
+        -54.42908,
+        9.62005,
+        -31.94354
+      ],
+      "triangles": 37
+    },
+    {
+      "id": "part-0228",
+      "name": "TopSilkscreen~cZv8 (175)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (175):1",
+      "group": "electronics",
+      "min": [
+        -41.6364,
+        9.62005,
+        -32.89999
+      ],
+      "max": [
+        -40.83376,
+        9.62005,
+        -32.28545
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0229",
+      "name": "TopSilkscreen~cZv8 (129)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (129):1",
+      "group": "electronics",
+      "min": [
+        -35.28639,
+        9.62005,
+        -32.89999
+      ],
+      "max": [
+        -34.48375,
+        9.62005,
+        -32.28545
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0230",
+      "name": "TopSilkscreen~cZv8 (130)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (130):1",
+      "group": "electronics",
+      "min": [
+        -40.49085,
+        9.62005,
+        -33.99487
+      ],
+      "max": [
+        -38.53124,
+        9.62005,
+        -32.29027
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0231",
+      "name": "TopSilkscreen~cZv8 (131)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (131):1",
+      "group": "electronics",
+      "min": [
+        -34.14084,
+        9.62005,
+        -33.99487
+      ],
+      "max": [
+        -32.18123,
+        9.62005,
+        -32.29027
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0232",
+      "name": "TopSilkscreen~cZv8 (132)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (132):1",
+      "group": "electronics",
+      "min": [
+        -41.6358,
+        9.62005,
+        -33.36215
+      ],
+      "max": [
+        -40.84397,
+        9.62005,
+        -33.05797
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0233",
+      "name": "TopSilkscreen~cZv8 (133)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (133):1",
+      "group": "electronics",
+      "min": [
+        -35.28591,
+        9.62005,
+        -33.66183
+      ],
+      "max": [
+        -34.49395,
+        9.62005,
+        -33.05782
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0234",
+      "name": "TopSilkscreen~cZv8 (134)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (134):1",
+      "group": "electronics",
+      "min": [
+        -17.99975,
+        9.62005,
+        -33.84997
+      ],
+      "max": [
+        -17.41301,
+        9.62005,
+        -33.06774
+      ],
+      "triangles": 18
+    },
+    {
+      "id": "part-0235",
+      "name": "TopSilkscreen~cZv8 (135)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (135):1",
+      "group": "electronics",
+      "min": [
+        -18.75408,
+        9.62005,
+        -33.84997
+      ],
+      "max": [
+        -18.15008,
+        9.62005,
+        -33.058
+      ],
+      "triangles": 22
+    },
+    {
+      "id": "part-0236",
+      "name": "TopSilkscreen~cZv8 (136)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (136):1",
+      "group": "electronics",
+      "min": [
+        -53.50005,
+        9.62005,
+        -41.14008
+      ],
+      "max": [
+        -44.82609,
+        9.62005,
+        -33.88608
+      ],
+      "triangles": 54
+    },
+    {
+      "id": "part-0237",
+      "name": "TopSilkscreen~cZv8 (137)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (137):1",
+      "group": "electronics",
+      "min": [
+        -57.48994,
+        9.62005,
+        -35.21108
+      ],
+      "max": [
+        -55.79608,
+        9.62005,
+        -33.95708
+      ],
+      "triangles": 38
+    },
+    {
+      "id": "part-0238",
+      "name": "TopSilkscreen~cZv8 (138)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (138):1",
+      "group": "electronics",
+      "min": [
+        -37.96307,
+        9.62005,
+        -34.37623
+      ],
+      "max": [
+        -37.08222,
+        9.62005,
+        -34.01776
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0239",
+      "name": "TopSilkscreen~cZv8 (139)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (139):1",
+      "group": "electronics",
+      "min": [
+        -35.58992,
+        9.62005,
+        -34.37623
+      ],
+      "max": [
+        -34.70907,
+        9.62005,
+        -34.01776
+      ],
+      "triangles": 10
+    },
+    {
+      "id": "part-0240",
+      "name": "TopSilkscreen~cZv8 (176)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (176):1",
+      "group": "electronics",
+      "min": [
+        -44.10886,
+        9.62005,
+        -36.00986
+      ],
+      "max": [
+        -41.77125,
+        9.62005,
+        -34.23028
+      ],
+      "triangles": 26
+    },
+    {
+      "id": "part-0241",
+      "name": "TopSilkscreen~cZv8 (140)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (140):1",
+      "group": "electronics",
+      "min": [
+        -38.68364,
+        9.62005,
+        -35.11615
+      ],
+      "max": [
+        -38.53124,
+        9.62005,
+        -34.66528
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0242",
+      "name": "TopSilkscreen~cZv8 (141)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (141):1",
+      "group": "electronics",
+      "min": [
+        -40.49085,
+        9.62005,
+        -37.93188
+      ],
+      "max": [
+        -38.53124,
+        9.62005,
+        -34.66528
+      ],
+      "triangles": 44
+    },
+    {
+      "id": "part-0243",
+      "name": "TopSilkscreen~cZv8 (142)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (142):1",
+      "group": "electronics",
+      "min": [
+        -34.14084,
+        9.62005,
+        -35.11615
+      ],
+      "max": [
+        -33.98844,
+        9.62005,
+        -34.66528
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0244",
+      "name": "TopSilkscreen~cZv8 (143)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (143):1",
+      "group": "electronics",
+      "min": [
+        -34.14084,
+        9.62005,
+        -37.93188
+      ],
+      "max": [
+        -32.18123,
+        9.62005,
+        -34.66528
+      ],
+      "triangles": 44
+    },
+    {
+      "id": "part-0245",
+      "name": "TopSilkscreen~cZv8 (144)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (144):1",
+      "group": "electronics",
+      "min": [
+        -38.48105,
+        9.62005,
+        -35.04504
+      ],
+      "max": [
+        -34.17859,
+        9.62005,
+        -34.69888
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0246",
+      "name": "TopSilkscreen~cZv8 (145)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (145):1",
+      "group": "electronics",
+      "min": [
+        -37.39891,
+        9.62005,
+        -35.69243
+      ],
+      "max": [
+        -37.09473,
+        9.62005,
+        -34.90059
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0247",
+      "name": "TopSilkscreen~cZv8 (146)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (146):1",
+      "group": "electronics",
+      "min": [
+        -38.13613,
+        9.62005,
+        -35.68282
+      ],
+      "max": [
+        -37.54939,
+        9.62005,
+        -34.89039
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0248",
+      "name": "TopSilkscreen~cZv8 (147)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (147):1",
+      "group": "electronics",
+      "min": [
+        -38.68364,
+        9.62005,
+        -35.87815
+      ],
+      "max": [
+        -38.53124,
+        9.62005,
+        -35.322
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0249",
+      "name": "TopSilkscreen~cZv8 (148)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (148):1",
+      "group": "electronics",
+      "min": [
+        -34.14084,
+        9.62005,
+        -35.87815
+      ],
+      "max": [
+        -33.98844,
+        9.62005,
+        -35.322
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0250",
+      "name": "TopSilkscreen~cZv8 (177)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (177):1",
+      "group": "electronics",
+      "min": [
+        -58.88309,
+        9.62005,
+        -36.01107
+      ],
+      "max": [
+        -54.42908,
+        9.62005,
+        -35.54523
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0251",
+      "name": "TopSilkscreen~cZv8 (149)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (149):1",
+      "group": "electronics",
+      "min": [
+        -18.70333,
+        9.62005,
+        -36.40018
+      ],
+      "max": [
+        -18.14545,
+        9.62005,
+        -35.60046
+      ],
+      "triangles": 98
+    },
+    {
+      "id": "part-0252",
+      "name": "TopSilkscreen~cZv8 (150)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (150):1",
+      "group": "electronics",
+      "min": [
+        -17.99975,
+        9.62005,
+        -36.38997
+      ],
+      "max": [
+        -17.41301,
+        9.62005,
+        -35.60774
+      ],
+      "triangles": 18
+    },
+    {
+      "id": "part-0253",
+      "name": "TopSilkscreen~cZv8 (151)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (151):1",
+      "group": "electronics",
+      "min": [
+        -41.6364,
+        9.62005,
+        -36.837
+      ],
+      "max": [
+        -40.83376,
+        9.62005,
+        -36.22245
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0254",
+      "name": "TopSilkscreen~cZv8 (152)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (152):1",
+      "group": "electronics",
+      "min": [
+        -35.32258,
+        9.62005,
+        -36.84479
+      ],
+      "max": [
+        -34.51994,
+        9.62005,
+        -36.23025
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0255",
+      "name": "TopSilkscreen~cZv8 (153)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (153):1",
+      "group": "electronics",
+      "min": [
+        -58.6438,
+        9.62005,
+        -37.15602
+      ],
+      "max": [
+        -58.33963,
+        9.62005,
+        -36.36418
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0256",
+      "name": "TopSilkscreen~cZv8 (154)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (154):1",
+      "group": "electronics",
+      "min": [
+        -59.38103,
+        9.62005,
+        -37.15662
+      ],
+      "max": [
+        -58.79428,
+        9.62005,
+        -36.35398
+      ],
+      "triangles": 53
+    },
+    {
+      "id": "part-0257",
+      "name": "TopSilkscreen~cZv8 (178)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (178):1",
+      "group": "electronics",
+      "min": [
+        -41.6364,
+        9.62005,
+        -37.56835
+      ],
+      "max": [
+        -40.83376,
+        9.62005,
+        -36.99436
+      ],
+      "triangles": 65
+    },
+    {
+      "id": "part-0258",
+      "name": "TopSilkscreen~cZv8 (155)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (155):1",
+      "group": "electronics",
+      "min": [
+        -35.32258,
+        9.62005,
+        -37.58636
+      ],
+      "max": [
+        -34.51695,
+        9.62005,
+        -37.00542
+      ],
+      "triangles": 73
+    },
+    {
+      "id": "part-0259",
+      "name": "TopSilkscreen~cZv8 (156)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (156):1",
+      "group": "electronics",
+      "min": [
+        -44.10886,
+        9.62005,
+        -39.50988
+      ],
+      "max": [
+        -41.77125,
+        9.62005,
+        -37.7303
+      ],
+      "triangles": 26
+    },
+    {
+      "id": "part-0260",
+      "name": "TopSilkscreen~cZv8 (157)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (157):1",
+      "group": "electronics",
+      "min": [
+        -41.41814,
+        9.62005,
+        -38.80568
+      ],
+      "max": [
+        -40.6263,
+        9.62005,
+        -38.5015
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0261",
+      "name": "TopSilkscreen~cZv8 (158)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (158):1",
+      "group": "electronics",
+      "min": [
+        -38.68364,
+        9.62005,
+        -39.15476
+      ],
+      "max": [
+        -38.53124,
+        9.62005,
+        -38.60229
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0262",
+      "name": "TopSilkscreen~cZv8 (159)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (159):1",
+      "group": "electronics",
+      "min": [
+        -40.49085,
+        9.62005,
+        -40.30688
+      ],
+      "max": [
+        -38.55076,
+        9.62005,
+        -38.60229
+      ],
+      "triangles": 20
+    },
+    {
+      "id": "part-0263",
+      "name": "TopSilkscreen~cZv8 (160)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (160):1",
+      "group": "electronics",
+      "min": [
+        -34.14084,
+        9.62005,
+        -39.15476
+      ],
+      "max": [
+        -33.98844,
+        9.62005,
+        -38.60229
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0264",
+      "name": "TopSilkscreen~cZv8 (161)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (161):1",
+      "group": "electronics",
+      "min": [
+        -34.12133,
+        9.62005,
+        -40.30688
+      ],
+      "max": [
+        -32.18123,
+        9.62005,
+        -38.60229
+      ],
+      "triangles": 20
+    },
+    {
+      "id": "part-0265",
+      "name": "TopSilkscreen~cZv8 (162)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (162):1",
+      "group": "electronics",
+      "min": [
+        -38.49385,
+        9.62005,
+        -39.04059
+      ],
+      "max": [
+        -34.19093,
+        9.62005,
+        -38.68465
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0266",
+      "name": "TopSilkscreen~cZv8 (163)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (163):1",
+      "group": "electronics",
+      "min": [
+        -41.41814,
+        9.62005,
+        -39.50988
+      ],
+      "max": [
+        -40.62571,
+        9.62005,
+        -38.96637
+      ],
+      "triangles": 17
+    },
+    {
+      "id": "part-0267",
+      "name": "TopSilkscreen~cZv8 (164)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (164):1",
+      "group": "electronics",
+      "min": [
+        -38.68364,
+        9.62005,
+        -39.91676
+      ],
+      "max": [
+        -38.53124,
+        9.62005,
+        -39.36061
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0268",
+      "name": "TopSilkscreen~cZv8 (165)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (165):1",
+      "group": "electronics",
+      "min": [
+        -34.14084,
+        9.62005,
+        -39.91676
+      ],
+      "max": [
+        -33.98844,
+        9.62005,
+        -39.36061
+      ],
+      "triangles": 6
+    },
+    {
+      "id": "part-0269",
+      "name": "TopSilkscreen~cZv8 (166)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (166):1",
+      "group": "electronics",
+      "min": [
+        -38.49385,
+        9.62005,
+        -40.1846
+      ],
+      "max": [
+        -37.98082,
+        9.62005,
+        -39.38349
+      ],
+      "triangles": 13
+    },
+    {
+      "id": "part-0270",
+      "name": "TopSilkscreen~cZv8 (167)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (167):1",
+      "group": "electronics",
+      "min": [
+        -37.82013,
+        9.62005,
+        -40.18553
+      ],
+      "max": [
+        -37.51595,
+        9.62005,
+        -39.3937
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0271",
+      "name": "TopSilkscreen~cZv8 (168)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (168):1",
+      "group": "electronics",
+      "min": [
+        -53.50487,
+        9.62005,
+        -42.28562
+      ],
+      "max": [
+        -52.89033,
+        9.62005,
+        -41.48298
+      ],
+      "triangles": 77
+    },
+    {
+      "id": "part-0272",
+      "name": "TopSilkscreen~cZv8 (169)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (169):1",
+      "group": "electronics",
+      "min": [
+        -51.99829,
+        9.62005,
+        -42.28502
+      ],
+      "max": [
+        -51.69411,
+        9.62005,
+        -41.49319
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0273",
+      "name": "TopSilkscreen~cZv8 (170)",
+      "path": "3D_PCB1_2026-11-19:1+TopSilkscreen~cZv8 (179):1+TopSilkscreen~cZv8 (170):1",
+      "group": "electronics",
+      "min": [
+        -52.73297,
+        9.62005,
+        -42.28495
+      ],
+      "max": [
+        -52.14877,
+        9.62005,
+        -41.48366
+      ],
+      "triangles": 16
+    },
+    {
+      "id": "part-0274",
+      "name": "BottomSilkscreen~cZv8",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8:1",
+      "group": "electronics",
+      "min": [
+        -50.60614,
+        7.98,
+        -7.50576
+      ],
+      "max": [
+        -49.8137,
+        7.98,
+        -7.04348
+      ],
+      "triangles": 46
+    },
+    {
+      "id": "part-0275",
+      "name": "BottomSilkscreen~cZv8 (1)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (1):1",
+      "group": "electronics",
+      "min": [
+        -58.17999,
+        7.98,
+        -7.80802
+      ],
+      "max": [
+        -57.29098,
+        7.98,
+        -7.04602
+      ],
+      "triangles": 1
+    },
+    {
+      "id": "part-0276",
+      "name": "BottomSilkscreen~cZv8 (2)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (2):1",
+      "group": "electronics",
+      "min": [
+        -50.59592,
+        7.98,
+        -7.96042
+      ],
+      "max": [
+        -49.8041,
+        7.98,
+        -7.65624
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0277",
+      "name": "BottomSilkscreen~cZv8 (3)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (3):1",
+      "group": "electronics",
+      "min": [
+        -50.59592,
+        7.98,
+        -8.41508
+      ],
+      "max": [
+        -49.8041,
+        7.98,
+        -8.1109
+      ],
+      "triangles": 15
+    },
+    {
+      "id": "part-0278",
+      "name": "BottomSilkscreen~cZv8 (4)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (4):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -8.69702
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -8.44302
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0279",
+      "name": "BottomSilkscreen~cZv8 (5)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (5):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -11.23703
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -10.98303
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0280",
+      "name": "BottomSilkscreen~cZv8 (6)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (6):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -13.77703
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -13.52303
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0281",
+      "name": "BottomSilkscreen~cZv8 (7)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (7):1",
+      "group": "electronics",
+      "min": [
+        -47.06706,
+        7.98,
+        -23.85205
+      ],
+      "max": [
+        -39.06705,
+        7.98,
+        -15.85204
+      ],
+      "triangles": 2
+    },
+    {
+      "id": "part-0282",
+      "name": "BottomSilkscreen~cZv8 (8)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (8):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -16.31704
+      ],
+      "max": [
+        -59.69017,
+        7.98,
+        -16.06304
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0283",
+      "name": "BottomSilkscreen~cZv8 (9)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (9):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -18.85702
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -18.60302
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0284",
+      "name": "BottomSilkscreen~cZv8 (10)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (10):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -21.39702
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -21.14302
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0285",
+      "name": "BottomSilkscreen~cZv8 (11)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (11):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -23.93703
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -23.68303
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0286",
+      "name": "BottomSilkscreen~cZv8 (12)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (12):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -26.47703
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -26.22303
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0287",
+      "name": "BottomSilkscreen~cZv8 (13)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (13):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -29.01701
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -28.76301
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0288",
+      "name": "BottomSilkscreen~cZv8 (14)",
+      "path": "3D_PCB1_2026-11-19:1+BottomSilkscreen~cZv8 (15):1+BottomSilkscreen~cZv8 (14):1",
+      "group": "electronics",
+      "min": [
+        -59.98739,
+        7.98,
+        -31.55702
+      ],
+      "max": [
+        -59.69014,
+        7.98,
+        -31.30302
+      ],
+      "triangles": 4
+    },
+    {
+      "id": "part-0289",
+      "name": "SMA_L4.2-W2.6-LS5.0-RD_1~SMA_L4.2-W2.6-LS5.0-RD_1~wTk5",
+      "path": "3D_PCB1_2026-11-19:1+D1~SMA_L4.2-W2.6-LS5.0-RD_1~SMA_L4.2-W2.6-LS5.0-RD_1~otvy:1+SMA_L4.2-W2.6-LS5.0-RD_1~SMA_L4.2-W2.6-LS5.0-RD_1~wTk5:1",
+      "group": "electronics",
+      "min": [
+        -59.15608,
+        9.60005,
+        -35.86907
+      ],
+      "max": [
+        -54.15608,
+        11.65005,
+        -33.29907
+      ],
+      "triangles": 726
+    },
+    {
+      "id": "part-0290",
+      "name": "C0603~C0603_L1.6-W0.8-H0.8~mH4a",
+      "path": "3D_PCB1_2026-11-19:1+C3~C0603~C0603_L1.6-W0.8-H0.8~hVIO:1+C0603~C0603_L1.6-W0.8-H0.8~mH4a:1",
+      "group": "electronics",
+      "min": [
+        -36.62804,
+        9.60005,
+        -30.66607
+      ],
+      "max": [
+        -35.02804,
+        10.40005,
+        -29.86607
+      ],
+      "triangles": 1840
+    },
+    {
+      "id": "part-0291",
+      "name": "C0603~C0603_L1.6-W0.8-H0.8~mH4a",
+      "path": "3D_PCB1_2026-11-19:1+C6~C0603~C0603_L1.6-W0.8-H0.8~TfBN:1+C0603~C0603_L1.6-W0.8-H0.8~mH4a:2",
+      "group": "electronics",
+      "min": [
+        -59.59609,
+        9.60005,
+        -32.59007
+      ],
+      "max": [
+        -58.79609,
+        10.40005,
+        -30.99007
+      ],
+      "triangles": 1840
+    },
+    {
+      "id": "part-0292",
+      "name": "C0603~C0603_L1.6-W0.8-H0.8~mH4a",
+      "path": "3D_PCB1_2026-11-19:1+C20~C0603~C0603_L1.6-W0.8-H0.8~qNbC:1+C0603~C0603_L1.6-W0.8-H0.8~mH4a:3",
+      "group": "electronics",
+      "min": [
+        -33.94204,
+        9.60005,
+        -23.95405
+      ],
+      "max": [
+        -33.14204,
+        10.40005,
+        -22.35405
+      ],
+      "triangles": 1840
+    },
+    {
+      "id": "part-0293",
+      "name": "HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n",
+      "path": "3D_PCB1_2026-11-19:1+J7~HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~H1dV:1+HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n:1",
+      "group": "electronics",
+      "min": [
+        -38.01904,
+        9.60005,
+        -19.81204
+      ],
+      "max": [
+        -30.58904,
+        18.80005,
+        -14.81204
+      ],
+      "triangles": 1246
+    },
+    {
+      "id": "part-0294",
+      "name": "HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n",
+      "path": "3D_PCB1_2026-11-19:1+J8~HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~ZraK:1+HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n:2",
+      "group": "electronics",
+      "min": [
+        -29.00202,
+        9.60005,
+        -19.81204
+      ],
+      "max": [
+        -21.57202,
+        18.80005,
+        -14.81204
+      ],
+      "triangles": 1246
+    },
+    {
+      "id": "part-0295",
+      "name": "HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n",
+      "path": "3D_PCB1_2026-11-19:1+J9~HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~xlmd:1+HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n:3",
+      "group": "electronics",
+      "min": [
+        -38.01904,
+        9.60005,
+        -6.60401
+      ],
+      "max": [
+        -30.58904,
+        18.80005,
+        -1.60401
+      ],
+      "triangles": 1246
+    },
+    {
+      "id": "part-0296",
+      "name": "HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n",
+      "path": "3D_PCB1_2026-11-19:1+J10~HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~umnm:1+HDR-SMD_3P-P2.54-V-M-LS5.0-1~HDR-SMD_3P-P2.54-V-M-LS5.0-1~F14n:4",
+      "group": "electronics",
+      "min": [
+        -29.00202,
+        9.60005,
+        -6.60401
+      ],
+      "max": [
+        -21.57202,
+        18.80005,
+        -1.60401
+      ],
+      "triangles": 1246
+    },
+    {
+      "id": "part-0297",
+      "name": "C0805~C0805_L2.0-W1.3-H1.3~ilWb",
+      "path": "3D_PCB1_2026-11-19:1+C1~C0805~C0805_L2.0-W1.3-H1.3~rVtl:1+C0805~C0805_L2.0-W1.3-H1.3~ilWb:1",
+      "group": "electronics",
+      "min": [
+        -40.16106,
+        9.60005,
+        -35.33007
+      ],
+      "max": [
+        -38.86106,
+        10.90005,
+        -33.33008
+      ],
+      "triangles": 1802
+    },
+    {
+      "id": "part-0298",
+      "name": "C0805~C0805_L2.0-W1.3-H1.3~ilWb",
+      "path": "3D_PCB1_2026-11-19:1+C2~C0805~C0805_L2.0-W1.3-H1.3~riUB:1+C0805~C0805_L2.0-W1.3-H1.3~ilWb:2",
+      "group": "electronics",
+      "min": [
+        -40.16106,
+        9.60005,
+        -39.26708
+      ],
+      "max": [
+        -38.86106,
+        10.90005,
+        -37.26708
+      ],
+      "triangles": 1802
+    },
+    {
+      "id": "part-0299",
+      "name": "C0805~C0805_L2.0-W1.3-H1.3~ilWb",
+      "path": "3D_PCB1_2026-11-19:1+C4~C0805~C0805_L2.0-W1.3-H1.3~PaSb:1+C0805~C0805_L2.0-W1.3-H1.3~ilWb:3",
+      "group": "electronics",
+      "min": [
+        -33.81105,
+        9.60005,
+        -35.33007
+      ],
+      "max": [
+        -32.51105,
+        10.90005,
+        -33.33008
+      ],
+      "triangles": 1802
+    },
+    {
+      "id": "part-0300",
+      "name": "C0805~C0805_L2.0-W1.3-H1.3~ilWb",
+      "path": "3D_PCB1_2026-11-19:1+C5~C0805~C0805_L2.0-W1.3-H1.3~yPQC:1+C0805~C0805_L2.0-W1.3-H1.3~ilWb:4",
+      "group": "electronics",
+      "min": [
+        -33.81105,
+        9.60005,
+        -39.26708
+      ],
+      "max": [
+        -32.51105,
+        10.90005,
+        -37.26708
+      ],
+      "triangles": 1802
+    },
+    {
+      "id": "part-0301",
+      "name": "HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~bAwe",
+      "path": "3D_PCB1_2026-11-19:1+H4~HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~Wt4Q:1+HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~bAwe:1",
+      "group": "electronics",
+      "min": [
+        -28.87002,
+        6.60005,
+        -36.85508
+      ],
+      "max": [
+        -21.45002,
+        18.10005,
+        -34.34508
+      ],
+      "triangles": 1178
+    },
+    {
+      "id": "part-0302",
+      "name": "HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~bAwe",
+      "path": "3D_PCB1_2026-11-19:1+H5~HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~WO6J:1+HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~bAwe:2",
+      "group": "electronics",
+      "min": [
+        -28.87002,
+        6.60005,
+        -34.31507
+      ],
+      "max": [
+        -21.45002,
+        18.10005,
+        -31.80507
+      ],
+      "triangles": 1178
+    },
+    {
+      "id": "part-0303",
+      "name": "HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~bAwe",
+      "path": "3D_PCB1_2026-11-19:1+H6~HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~rkjk:1+HDR-TH_PZ2.54-1X3PZZ-L11.5~HDR-TH_PZ2.54-1X3PZZ-L11.5~bAwe:3",
+      "group": "electronics",
+      "min": [
+        -28.87002,
+        6.60005,
+        -39.39508
+      ],
+      "max": [
+        -21.45002,
+        18.10005,
+        -36.88508
+      ],
+      "triangles": 1178
+    },
+    {
+      "id": "part-0304",
+      "name": "CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-R-RD~CAP-SMD_L6.6-W6.6-H7.0-LS7.2~Hghh",
+      "path": "3D_PCB1_2026-11-19:1+C19~CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-R-RD~CAP-SMD_L6.6-W6.6-H7.0-LS7.2~ibES:1+CAP-SMD_BD6.3-L6.6-W6.6-LS7.2-R-RD~CAP-SMD_L6.6-W6.6-H7.0-LS7.2~Hghh:1",
+      "group": "electronics",
+      "min": [
+        -31.85403,
+        9.56005,
+        -27.96307
+      ],
+      "max": [
+        -24.05403,
+        16.61005,
+        -21.36307
+      ],
+      "triangles": 2234
+    },
+    {
+      "id": "part-0305",
+      "name": "HDR-SMD_20P-P2.54-H-M-R2-C10_L8.5~HDR-SMD_20P-P2.54-H-M-R2-C10_L8.5~9h1J",
+      "path": "3D_PCB1_2026-11-19:1+J11~HDR-SMD_20P-P2.54-H-M-R2-C10_L8.5~HDR-SMD_20P-P2.54-H-M-R2-C10_L8.5~KfOK:1+HDR-SMD_20P-P2.54-H-M-R2-C10_L8.5~HDR-SMD_20P-P2.54-H-M-R2-C10_L8.5~9h1J:1",
+      "group": "electronics",
+      "min": [
+        -68.99309,
+        2.98,
+        -32.70505
+      ],
+      "max": [
+        -51.99309,
+        8.0,
+        -7.29505
+      ],
+      "triangles": 3140
+    },
+    {
+      "id": "part-0306",
+      "name": "L1206~L1206_L3.2-W1.6-H1.1~0gcc",
+      "path": "3D_PCB1_2026-11-19:1+F1~L1206~L1206_L3.2-W1.6-H1.1~23PX:1+L1206~L1206_L3.2-W1.6-H1.1~0gcc:1",
+      "group": "electronics",
+      "min": [
+        -43.73806,
+        9.60005,
+        -38.47008
+      ],
+      "max": [
+        -42.14206,
+        10.70005,
+        -35.27008
+      ],
+      "triangles": 1784
+    },
+    {
+      "id": "part-0307",
+      "name": "CONN-TH_2P-P3.81_KF2EDGV-3.81-2P~CONN-TH_2P-P3.81_KF2EDGV-3.81-2P~TN5m",
+      "path": "3D_PCB1_2026-11-19:1+CN1~CONN-TH_2P-P3.81_KF2EDGV-3.81-2P~CONN-TH_2P-P3.81_KF2EDGV-3.81-2P~QYCU:1+CONN-TH_2P-P3.81_KF2EDGV-3.81-2P~CONN-TH_2P-P3.81_KF2EDGV-3.81-2P~TN5m:1",
+      "group": "electronics",
+      "min": [
+        -53.37307,
+        6.10005,
+        -41.01358
+      ],
+      "max": [
+        -44.95307,
+        18.80005,
+        -33.81258
+      ],
+      "triangles": 2052
+    },
+    {
+      "id": "part-0308",
+      "name": "HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~1JkO",
+      "path": "3D_PCB1_2026-11-19:1+J2~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~WT4G:1+HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~1JkO:1",
+      "group": "electronics",
+      "min": [
+        -58.89307,
+        9.60005,
+        -14.61984
+      ],
+      "max": [
+        -40.70307,
+        17.45005,
+        -7.60022
+      ],
+      "triangles": 5836
+    },
+    {
+      "id": "part-0309",
+      "name": "HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~1JkO",
+      "path": "3D_PCB1_2026-11-19:1+J3~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~0gF7:1+HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~HDR-SMD_14P-P2.54-V-F-R2-C7-LS7.0~1JkO:2",
+      "group": "electronics",
+      "min": [
+        -58.89307,
+        9.60005,
+        -32.39987
+      ],
+      "max": [
+        -40.70307,
+        17.45005,
+        -25.38026
+      ],
+      "triangles": 5836
+    },
+    {
+      "id": "part-0310",
+      "name": "IND-SMD_L4.0-W4.0-A~IND-SMD_L4.0-W4.0-A~h3X7",
+      "path": "3D_PCB1_2026-11-19:1+L1~IND-SMD_L4.0-W4.0-A~IND-SMD_L4.0-W4.0-A~zOQx:1+IND-SMD_L4.0-W4.0-A~IND-SMD_L4.0-W4.0-A~h3X7:1",
+      "group": "electronics",
+      "min": [
+        -38.33604,
+        9.60005,
+        -38.87013
+      ],
+      "max": [
+        -34.33604,
+        11.70015,
+        -34.87003
+      ],
+      "triangles": 1426
+    },
+    {
+      "id": "part-0311",
+      "name": "R0603~R0603~9xTO",
+      "path": "3D_PCB1_2026-11-19:1+R1~R0603~R0603~pysb:1+R0603~R0603~9xTO:1",
+      "group": "electronics",
+      "min": [
+        -39.55905,
+        9.60005,
+        -30.67107
+      ],
+      "max": [
+        -37.93905,
+        10.05005,
+        -29.86106
+      ],
+      "triangles": 1000
+    },
+    {
+      "id": "part-0312",
+      "name": "R0603~R0603~9xTO",
+      "path": "3D_PCB1_2026-11-19:1+R8~R0603~R0603~BFSK:1+R0603~R0603~9xTO:2",
+      "group": "electronics",
+      "min": [
+        -52.74307,
+        9.60005,
+        -5.16801
+      ],
+      "max": [
+        -51.93308,
+        10.05005,
+        -3.54801
+      ],
+      "triangles": 1000
+    },
+    {
+      "id": "part-0313",
+      "name": "R0603~R0603~9xTO",
+      "path": "3D_PCB1_2026-11-19:1+R9~R0603~R0603~DCHr:1+R0603~R0603~9xTO:3",
+      "group": "electronics",
+      "min": [
+        -49.94907,
+        9.60005,
+        -5.16801
+      ],
+      "max": [
+        -49.13907,
+        10.05005,
+        -3.54801
+      ],
+      "triangles": 1000
+    },
+    {
+      "id": "part-0314",
+      "name": "R0603~R0603~9xTO",
+      "path": "3D_PCB1_2026-11-19:1+R12~R0603~R0603~V6OC:1+R0603~R0603~9xTO:4",
+      "group": "electronics",
+      "min": [
+        -36.90932,
+        9.60005,
+        -10.85903
+      ],
+      "max": [
+        -35.28931,
+        10.05005,
+        -10.04903
+      ],
+      "triangles": 1000
+    },
+    {
+      "id": "part-0315",
+      "name": "R0603~R0603~9xTO",
+      "path": "3D_PCB1_2026-11-19:1+R13~R0603~R0603~hcbV:1+R0603~R0603~9xTO:5",
+      "group": "electronics",
+      "min": [
+        -27.8923,
+        9.60005,
+        -10.85903
+      ],
+      "max": [
+        -26.2723,
+        10.05005,
+        -10.04903
+      ],
+      "triangles": 1000
+    },
+    {
+      "id": "part-0316",
+      "name": "R0603~R0603~9xTO",
+      "path": "3D_PCB1_2026-11-19:1+R14~R0603~R0603~iKrf:1+R0603~R0603~9xTO:6",
+      "group": "electronics",
+      "min": [
+        -36.90932,
+        9.60005,
+        -13.01803
+      ],
+      "max": [
+        -35.28931,
+        10.05005,
+        -12.20803
+      ],
+      "triangles": 1000
+    },
+    {
+      "id": "part-0317",
+      "name": "R0603~R0603~9xTO",
+      "path": "3D_PCB1_2026-11-19:1+R15~R0603~R0603~Rp2c:1+R0603~R0603~9xTO:7",
+      "group": "electronics",
+      "min": [
+        -27.8923,
+        9.60005,
+        -13.01803
+      ],
+      "max": [
+        -26.2723,
+        10.05005,
+        -12.20803
+      ],
+      "triangles": 1000
+    },
+    {
+      "id": "part-0318",
+      "name": "HDR-TH_20P-P2.54-V-M-R2-C10-S2.54~HDR-TH_20P-P2.54-V-M-R2-C10-S2.54-1~yapW",
+      "path": "3D_PCB1_2026-11-19:1+J4~HDR-TH_20P-P2.54-V-M-R2-C10-S2.54~HDR-TH_20P-P2.54-V-M-R2-C10-S2.54-1~hJXP:1+HDR-TH_20P-P2.54-V-M-R2-C10-S2.54~HDR-TH_20P-P2.54-V-M-R2-C10-S2.54-1~yapW:1",
+      "group": "electronics",
+      "min": [
+        -18.99244,
+        10.56862,
+        -32.64505
+      ],
+      "max": [
+        -13.99244,
+        22.06862,
+        -7.33505
+      ],
+      "triangles": 2742
+    },
+    {
+      "id": "part-0319",
+      "name": "VQFN-HR-15_L3.0-W2.5-P0.50-BL_TPS63070RNMR~VQFN-HR-15_L3.0-W2.5-H0.9-P0.50-BL_TPS63070RNMR~Kcc2",
+      "path": "3D_PCB1_2026-11-19:1+U1~VQFN-HR-15_L3.0-W2.5-P0.50-BL_TPS63070RNMR~VQFN-HR-15_L3.0-W2.5-H0.9-P0.50-BL_TPS63070RNMR~5zYV:1+VQFN-HR-15_L3.0-W2.5-P0.50-BL_TPS63070RNMR~VQFN-HR-15_L3.0-W2.5-H0.9-P0.50-BL_TPS63070RNMR~Kcc2:1",
+      "group": "electronics",
+      "min": [
+        -37.83612,
+        9.60005,
+        -34.23984
+      ],
+      "max": [
+        -34.83612,
+        10.50105,
+        -31.73984
+      ],
+      "triangles": 2740
+    },
+    {
+      "id": "part-0320",
+      "name": "零部件3",
+      "path": "零部件3:1",
+      "group": "structure",
+      "min": [
+        -63.0,
+        -4.0,
+        -50.0
+      ],
+      "max": [
+        31.0,
+        10.0,
+        10.0
+      ],
+      "triangles": 1284
+    },
+    {
+      "id": "part-0321",
+      "name": "零部件4",
+      "path": "零部件4:1",
+      "group": "structure",
+      "min": [
+        -61.0,
+        0.0,
+        -59.0
+      ],
+      "max": [
+        -44.0,
+        8.5,
+        19.0
+      ],
+      "triangles": 588
+    },
+    {
+      "id": "part-0322",
+      "name": "零部件5",
+      "path": "零部件5:1",
+      "group": "structure",
+      "min": [
+        -53.50004,
+        1.5,
+        13.0
+      ],
+      "max": [
+        -44.50004,
+        10.5,
+        20.0
+      ],
+      "triangles": 248
+    },
+    {
+      "id": "part-0323",
+      "name": "零部件6",
+      "path": "零部件6:1",
+      "group": "structure",
+      "min": [
+        -53.50004,
+        1.5,
+        16.3
+      ],
+      "max": [
+        -44.50004,
+        10.5,
+        22.0
+      ],
+      "triangles": 288
+    },
+    {
+      "id": "part-0324",
+      "name": "零部件7",
+      "path": "零部件7:1",
+      "group": "structure",
+      "min": [
+        -63.0,
+        0.0,
+        -50.0
+      ],
+      "max": [
+        31.0,
+        28.0,
+        10.0
+      ],
+      "triangles": 1226
+    },
+    {
+      "id": "part-0325",
+      "name": "零部件1(镜像)",
+      "path": "零部件1(镜像):1",
+      "group": "drive",
+      "min": [
+        -6.5,
+        0.0,
+        -20.0
+      ],
+      "max": [
+        25.5,
+        12.0,
+        11.2
+      ],
+      "triangles": 348
+    },
+    {
+      "id": "part-0326",
+      "name": "零部件2(镜像)",
+      "path": "零部件2(镜像):1",
+      "group": "drive",
+      "min": [
+        -6.5,
+        0.0,
+        -51.2
+      ],
+      "max": [
+        25.5,
+        12.0,
+        -20.0
+      ],
+      "triangles": 348
+    },
+    {
+      "id": "part-0327",
+      "name": "带凸点的上盖",
+      "path": "零部件10:1",
+      "group": "structure",
+      "min": [
+        -63.0,
+        28.0,
+        -49.99994
+      ],
+      "max": [
+        31.0,
+        32.8,
+        10.0
+      ],
+      "triangles": 4212
+    },
+    {
+      "id": "part-0328",
+      "name": "右从动轮",
+      "path": "零部件11:1",
+      "group": "drive",
+      "min": [
+        -65.50003,
+        -10.48424,
+        14.3
+      ],
+      "max": [
+        -32.50618,
+        22.4981,
+        32.3
+      ],
+      "triangles": 2292
+    },
+    {
+      "id": "part-0329",
+      "name": "右驱动轮",
+      "path": "零部件12:1",
+      "group": "drive",
+      "min": [
+        -1.48513,
+        -10.47001,
+        10.7
+      ],
+      "max": [
+        31.49737,
+        22.5,
+        32.37412
+      ],
+      "triangles": 2432
+    },
+    {
+      "id": "part-0330",
+      "name": "左驱动轮",
+      "path": "零部件12(镜像):1",
+      "group": "drive",
+      "min": [
+        -1.48513,
+        -10.5,
+        -72.37412
+      ],
+      "max": [
+        31.48513,
+        22.5,
+        -50.7
+      ],
+      "triangles": 2288
+    },
+    {
+      "id": "part-0331",
+      "name": "左从动轮",
+      "path": "零部件11(镜像) (1):1",
+      "group": "drive",
+      "min": [
+        -65.48518,
+        -10.5,
+        -72.3
+      ],
+      "max": [
+        -32.51491,
+        22.5,
+        -54.3
+      ],
+      "triangles": 2148
+    },
+    {
+      "id": "part-0332",
+      "name": "右从动轮外圈",
+      "path": "小车+实体65",
+      "group": "drive",
+      "min": [
+        -65.99485,
+        -10.99999,
+        15.8
+      ],
+      "max": [
+        -32.00524,
+        22.99999,
+        30.8
+      ],
+      "triangles": 828
+    }
+  ],
+  "wheels": [
+    {
+      "id": "drive-right",
+      "side": "right",
+      "role": "drive",
+      "center": [
+        15,
+        6,
+        21.53706
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "parts": [
+        "part-0329",
+        "part-0001"
+      ],
+      "rotationSign": -1
+    },
+    {
+      "id": "drive-left",
+      "side": "left",
+      "role": "drive",
+      "center": [
+        15,
+        6,
+        -61.53706
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "parts": [
+        "part-0330"
+      ],
+      "rotationSign": -1
+    },
+    {
+      "id": "idler-right",
+      "side": "right",
+      "role": "idler",
+      "center": [
+        -49.00004,
+        6,
+        23.3
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "parts": [
+        "part-0328",
+        "part-0332"
+      ],
+      "rotationSign": -1
+    },
+    {
+      "id": "idler-left",
+      "side": "left",
+      "role": "idler",
+      "center": [
+        -49.00004,
+        6,
+        -63.3
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "parts": [
+        "part-0331"
+      ],
+      "rotationSign": -1
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "wheelDiameter",
+      "kind": "radial",
+      "label": "轮胎标称外径",
+      "unit": "mm",
+      "min": 32,
+      "max": 34,
+      "step": 0.25,
+      "default": 33,
+      "parts": [
+        "part-0329",
+        "part-0001",
+        "part-0330",
+        "part-0328",
+        "part-0332",
+        "part-0331"
+      ],
+      "treads": {
+        "part-0329": {
+          "center": [
+            15,
+            6,
+            21.53706
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 16.5,
+          "protectedRadius": 12
+        },
+        "part-0001": {
+          "center": [
+            15,
+            6,
+            21.53706
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 17,
+          "protectedRadius": 12
+        },
+        "part-0330": {
+          "center": [
+            15,
+            6,
+            -61.53706
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 16.5,
+          "protectedRadius": 12
+        },
+        "part-0328": {
+          "center": [
+            -49.00004,
+            6,
+            23.3
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 16.5,
+          "protectedRadius": 12
+        },
+        "part-0332": {
+          "center": [
+            -49.00004,
+            6,
+            23.3
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 17,
+          "protectedRadius": 12
+        },
+        "part-0331": {
+          "center": [
+            -49.00004,
+            6,
+            -63.3
+          ],
+          "axis": [
+            0,
+            0,
+            1
+          ],
+          "radius": 16.5,
+          "protectedRadius": 12
+        }
+      }
+    },
+    {
+      "id": "coverLift",
+      "kind": "translation",
+      "label": "上盖检修抬升",
+      "unit": "mm",
+      "min": 0,
+      "max": 15,
+      "step": 0.5,
+      "default": 0,
+      "axis": [
+        0,
+        1,
+        0
+      ],
+      "parts": [
+        "part-0327"
+      ]
+    }
+  ],
+  "parameters": []
+}

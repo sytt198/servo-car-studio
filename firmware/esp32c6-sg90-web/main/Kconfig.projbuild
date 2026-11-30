@@ -1,0 +1,10 @@
+menu "Maker Car hotspot"
+
+    config MAKER_CAR_AP_PASSWORD
+        string "WPA2 hotspot password"
+        default ""
+        help
+            Set a password of 8 to 63 bytes before flashing. The car keeps
+            the hotspot disabled while this value is empty or invalid.
+
+endmenu
