@@ -3,6 +3,7 @@ import {resizeTread} from './geometry.mjs';
 import {prepareLid} from './lidGeometry.mjs';
 
 export const DEFAULT_TIRE_COLOR = '#4b515a';
+export const DEFAULT_BODY_COLOR = '#a0a0a0';
 export const bodyParameters = [
   {id: 'bodyLength', label: '整车外廓长度', unit: 'mm', min: 101, max: 141, default: 101, step: 1,
     note: '含车轮与前端电路板。调整长度时前后轮和相应支架一起移动。'},
@@ -13,6 +14,7 @@ export const bodyParameters = [
 ];
 
 const [lengthParameter, widthParameter, diameterParameter] = bodyParameters;
+const paintedPartIds = ['part-0320', 'part-0324', 'part-0327'];
 const symmetryZ = -.020;
 const nativePcbMinX = -.06899309;
 const leftPairs = [
@@ -30,8 +32,28 @@ for (const {right, left, ring, x} of leftPairs) {
   movingParts.set(ring, [sign, 1]);
 }
 
-export const normalizeTireColor = value => typeof value === 'string' && /^#[a-f\d]{6}$/i.test(value)
-  ? value.toLowerCase() : DEFAULT_TIRE_COLOR;
+const normalizeHex = value => typeof value === 'string' && /^#[a-f\d]{6}$/i.test(value) ? value.toLowerCase() : null;
+export const normalizeTireColor = value => normalizeHex(value) ?? DEFAULT_TIRE_COLOR;
+
+function bodyTravel(length, width, diameter) {
+  const radius = diameter / 2000;
+  const rear = leftPairs[0].x / 1000 + radius;
+  const front = leftPairs[1].x / 1000 - radius;
+  // The fixed PCB projects past the front wheel at small sizes.
+  const axleTravel = length === lengthParameter.default && diameter === diameterParameter.default ? 0
+    : Math.min(length / 1000 - rear + nativePcbMinX, (length / 1000 - (rear - front)) / 2);
+  // The case must not shorten into its stock roof studs if the axles move inward.
+  return {axleTravel, lengthTravel: Math.max(0, axleTravel), widthTravel: (width - widthParameter.default) / 2000};
+}
+
+export function shellTravelFor(values = {}) {
+  const {lengthTravel, widthTravel} = bodyTravel(
+    values.bodyLength ?? lengthParameter.default,
+    values.bodyWidth ?? widthParameter.default,
+    values.wheelDiameter ?? diameterParameter.default,
+  );
+  return {lengthTravel, widthTravel};
+}
 
 function restGeometry(geometry) {
   return {
@@ -118,6 +140,16 @@ export function createBodyCustomizer(parts) {
     ]) adjustableWheels.push({...restGeometry(mesh.geometry), center: [x, 6, centerZ], axis: [0, 0, 1], radius, protectedRadius: 12});
   }
 
+  // The source shares this paint material with wheels and internal parts.
+  const bodyMaterials = new Map();
+  for (const id of paintedPartIds) {
+    const object = parts.get(id)?.object;
+    const original = object?.material;
+    if (!original?.color) continue;
+    if (!bodyMaterials.has(original)) bodyMaterials.set(original, original.clone());
+    object.material = bodyMaterials.get(original);
+  }
+
   const shells = new Map();
   for (const id of ['part-0320', 'part-0321', 'part-0324']) {
     const geometry = parts.get(id)?.object.geometry;
@@ -128,11 +160,11 @@ export function createBodyCustomizer(parts) {
   const stretchLid = lid && prepareLid(lid.geometry, lid.position);
   const offsets = new Map([...movingParts.keys(), 'part-0321'].map(id => [id, new Vector3()]));
   const zero = new Vector3();
-  let lastDiameter, lastLength, lastWidth, lastTireColor;
+  let lastDiameter, lastLength, lastWidth, lastTireColor, lastBodyColor;
 
   return {
     offsetFor: id => offsets.get(id) ?? zero,
-    apply(values = {}, color) {
+    apply(values = {}, color, shellColor) {
       const diameter = values.wheelDiameter ?? diameterParameter.default;
       const length = values.bodyLength ?? lengthParameter.default;
       const width = values.bodyWidth ?? widthParameter.default;
@@ -140,6 +172,14 @@ export function createBodyCustomizer(parts) {
       if (tireColor !== lastTireColor) {
         tireMaterial?.color.set(tireColor);
         lastTireColor = tireColor;
+      }
+      const bodyColor = normalizeHex(shellColor);
+      if (bodyColor !== lastBodyColor) {
+        for (const [original, material] of bodyMaterials) {
+          if (bodyColor) material.color.set(bodyColor);
+          else material.color.copy(original.color);
+        }
+        lastBodyColor = bodyColor;
       }
       if (diameter !== lastDiameter) {
         const delta = diameter - diameterParameter.default;
@@ -149,21 +189,13 @@ export function createBodyCustomizer(parts) {
         }
       }
       if (diameter !== lastDiameter || length !== lastLength || width !== lastWidth) {
-        const rear = adjustableWheels[1]?.geometry.boundingBox.max.x ?? (.015 + diameter / 2000);
-        const front = adjustableWheels[5]?.geometry.boundingBox.min.x ?? (-.049 - diameter / 2000);
-        // The original PCB projects past the front wheel at small sizes. Keep it fixed and budget for both limits.
-        const lengthTravel = length === lengthParameter.default && diameter === diameterParameter.default ? 0
-          : Math.min(length / 1000 - rear + nativePcbMinX, (length / 1000 - (rear - front)) / 2);
-        const widthTravel = (width - widthParameter.default) / 2000;
-        for (const [id, [x, z]] of movingParts) offsets.get(id).set(x * lengthTravel, 0, z * widthTravel);
-        offsets.get('part-0321').set(-lengthTravel, 0, 0);
-        // A larger tyre can move the axles inward at the minimum size. Do not
-        // shorten the case past the original lid and its outermost studs.
-        const shellTravel = Math.max(0, lengthTravel);
-        for (const [id, shell] of shells) stretchShell(shell, id, shellTravel, widthTravel);
+        const {axleTravel, lengthTravel, widthTravel} = bodyTravel(length, width, diameter);
+        for (const [id, [x, z]] of movingParts) offsets.get(id).set(x * axleTravel, 0, z * widthTravel);
+        offsets.get('part-0321').set(-axleTravel, 0, 0);
+        for (const [id, shell] of shells) stretchShell(shell, id, lengthTravel, widthTravel);
         if (stretchLid) {
-          stretchLid(shellTravel, widthTravel, shellX, shellZ);
-          updateGeometry(lid, !shellTravel && !widthTravel);
+          stretchLid(lengthTravel, widthTravel, shellX, shellZ);
+          updateGeometry(lid, !lengthTravel && !widthTravel);
         }
       }
       lastLength = length;

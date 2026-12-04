@@ -46,12 +46,15 @@
 .diy-block { margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
 .diy-block h3 { margin: 0 0 6px; }
 .stud-grid { display: grid; gap: 3px; margin-top: 10px; }
+.stud-grid-scroll { overflow-x: auto; padding: 2px; }
 .stud-grid button {
   min-width: 0; aspect-ratio: 1; display: grid; place-items: center; padding: 0;
   border: 1px dashed #c2cde0; border-radius: 4px; background: var(--cell, #f2f5f9); cursor: crosshair;
 }
 .stud-grid button.has-stud { border-style: solid; background: var(--cell, #e1eaf8); }
 .stud-grid button.has-stud::after { content: ""; width: 38%; aspect-ratio: 1; background: #7393ba; border-radius: 50%; opacity: .85; }
+.stud-grid button.extra-stud { background: var(--cell, #c7e9e5); border-color: #83b9b1; }
+.stud-grid button.extra-stud::after { background: #38877d; }
 .stud-grid button:focus-visible, .stud-grid button:hover:enabled, .stud-grid button.selected { outline: 2px solid var(--blue); outline-offset: 0; z-index: 1; }
 .stud-grid button:disabled { opacity: .6; cursor: default; }
 .diy-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 9px; }

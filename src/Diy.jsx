@@ -1,18 +1,26 @@
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useMemo, useRef, useState} from 'react';
 import {ArrowsOutCardinal, Cube, HandGrabbing, Tray, ArrowClockwise, Trash, X} from '@phosphor-icons/react';
 import {DIY_CATALOG, DIY_COLORS, STUD_GRID, hasStud, normalizePieces, occupiedCells, topLevel, placePiece, movePiece, removePiece} from './diy.mjs';
 import {MOSAICO_SLOT} from './mosaico.mjs';
 
 const kitById = new Map(DIY_CATALOG.map(model => [model.id, model]));
-const placementOptions = enabled => ({reserved: enabled ? [MOSAICO_SLOT] : []});
+// The upright enclosure overhangs the carrier into the two neighbouring rows.
+const mosaicoKeepouts = [
+  MOSAICO_SLOT,
+  ...[MOSAICO_SLOT.row - 1, MOSAICO_SLOT.row + MOSAICO_SLOT.rows].map(row => ({
+    ...MOSAICO_SLOT, row, rows: 1, level: 7.2, height: MOSAICO_SLOT.height - 7.2,
+  })),
+];
+const placementOptions = (enabled, grid) => ({grid, reserved: enabled ? mosaicoKeepouts : []});
+const cellKey = ({row, col}) => row + ':' + col;
 const dragType = 'application/x-servo-diy';
 const palette = DIY_COLORS.map(item => typeof item === 'string' ? item : (item.hex ?? item.value));
 const paletteNames = ['红色', '黄色', '蓝色', '绿色', '白色', '灰色', '紫色'];
 const inSlot = ({row, col}) => col >= MOSAICO_SLOT.col && col < MOSAICO_SLOT.col + MOSAICO_SLOT.cols
   && row >= MOSAICO_SLOT.row && row < MOSAICO_SLOT.row + MOSAICO_SLOT.rows;
 
-export function useDiy(saved, active, mosaico, viewer) {
-  const [pieces, setPieces] = useState(() => normalizePieces(saved, placementOptions(mosaico)));
+export function useDiy(saved, active, mosaico, viewer, grid = STUD_GRID) {
+  const [pieces, setPieces] = useState(() => normalizePieces(saved, placementOptions(mosaico, grid)));
   const [placing, setPlacing] = useState(null);
   const [selected, setSelected] = useState(null);
   const [color, setColor] = useState(palette[0]);
@@ -20,13 +28,17 @@ export function useDiy(saved, active, mosaico, viewer) {
   const [message, setMessage] = useState('');
   const dragging = useRef(null);
   const picked = pieces.find(piece => piece.id === selected);
-  const canAddMosaico = !pieces.some(piece => occupiedCells(piece).some(inSlot));
-  const options = placementOptions(mosaico);
+  const canAddMosaico = useMemo(() => mosaico || normalizePieces(pieces, placementOptions(true, grid)).length === pieces.length,
+    [mosaico, pieces, grid]);
+  const options = placementOptions(mosaico, grid);
   const sameCell = (before, after) => before?.col === after?.col && before?.row === after?.row && before?.level === after?.level;
   const hover = cell => setCursor(previous => sameCell(previous, cell) ? previous : cell);
 
-  function restore(list, hasMosaico) {
-    setPieces(normalizePieces(list, placementOptions(hasMosaico)));
+  function canUseGrid(nextGrid) {
+    return normalizePieces(pieces, placementOptions(mosaico, nextGrid)).length === pieces.length;
+  }
+  function restore(list, hasMosaico, nextGrid = grid) {
+    setPieces(normalizePieces(list, placementOptions(hasMosaico, nextGrid)));
     setPlacing(null); setSelected(null); setCursor(null); setMessage('');
   }
   function choose(type) {
@@ -130,7 +142,7 @@ export function useDiy(saved, active, mosaico, viewer) {
   });
   const ghost = active && placing && cursor ? evaluate(cursor, placing).piece ?? null : null;
   return {
-    pieces, canAddMosaico, mosaico, restore, choose, press, hover, placing, picked, message, color, changeColor,
+    pieces, grid, canUseGrid, canAddMosaico, mosaico, restore, choose, press, hover, placing, picked, message, color, changeColor,
     move, rotate, remove, cancel, dragStart, dragEnd, dropHandlers, gridCellHandlers,
     select(id) {cancel(); setSelected(id);},
     scene: {placing: !!placing, selected: selected ? 'diy-' + selected : null, moving: placing?.id ? 'diy-' + placing.id : null, ghost, press, hover},
@@ -151,27 +163,44 @@ export function DiyLibrary({diy}) {
 
 export function DiyInspector({diy}) {
   const focus = diy.placing ?? diy.picked;
+  const {grid} = diy;
+  const {cols, rows, minCol = 0, minRow = 0, extraStuds = []} = grid;
+  const extra = new Set(extraStuds.map(cellKey));
   const filled = new Map();
   for (const piece of [...diy.pieces].sort((a, b) => topLevel(a) - topLevel(b))) {
-    for (const cell of occupiedCells(piece)) filled.set(cell.row * STUD_GRID.cols + cell.col, piece);
+    for (const cell of occupiedCells(piece)) filled.set(cellKey(cell), piece);
   }
+  const onOriginalGrid = ({row, col}) => row >= 0 && row < STUD_GRID.rows && col >= 0 && col < STUD_GRID.cols;
   return <div className="diy-inspector">
-    <div className="diy-block"><h3>凸点定位</h3><p className="hint">可在三维视图放置，也可在这里选择行列。</p>
-    <div className="stud-grid" style={{gridTemplateColumns: 'repeat(' + STUD_GRID.cols + ', minmax(0,1fr))'}} aria-label="凸点定位板">
-      {Array.from({length: STUD_GRID.cols * STUD_GRID.rows}, (_, index) => {
-        const cell = {col: index % STUD_GRID.cols, row: Math.floor(index / STUD_GRID.cols)};
-        const piece = filled.get(index);
-        const reserved = diy.mosaico && inSlot(cell);
-        const stud = hasStud(cell.col, cell.row);
-        return <button type="button" key={index} aria-label={'第 ' + (cell.row + 1) + ' 行第 ' + (cell.col + 1) + ' 列' + (reserved ? ' Mosaico' : '')} title={piece ? kitById.get(piece.type)?.label : stud ? '定位凸点' : '没有凸点'} className={(piece?.id === diy.picked?.id && piece ? 'selected ' : '') + (stud ? 'has-stud' : '')} style={{'--cell': reserved ? '#346eb4' : piece?.color}} disabled={reserved} {...diy.gridCellHandlers(cell)}/>;
-      })}
-    </div>
+    <div className="diy-block">
+      <h3>凸点定位</h3>
+      <p className="hint">{extra.size ? '青绿色标记的新增凸点也可以吸附组件。' : '可在三维视图放置，也可在这里选择行列。'}</p>
+      <div className="stud-grid-scroll">
+        <div className="stud-grid" style={{gridTemplateColumns: `repeat(${cols}, minmax(14px, 1fr))`}} aria-label="凸点定位板">
+          {Array.from({length: cols * rows}, (_, index) => {
+            const cell = {col: minCol + index % cols, row: minRow + Math.floor(index / cols)};
+            const key = cellKey(cell);
+            const piece = filled.get(key);
+            const reserved = diy.mosaico && inSlot(cell);
+            const stud = hasStud(cell.col, cell.row, grid);
+            const added = extra.has(key);
+            const label = onOriginalGrid(cell)
+              ? `第 ${cell.row + 1} 行第 ${cell.col + 1} 列`
+              : `扩展区第 ${cell.row - minRow + 1} 行第 ${cell.col - minCol + 1} 列`;
+            const title = piece ? kitById.get(piece.type)?.label : added ? '新增凸点' : stud ? '定位凸点' : '没有凸点';
+            const classes = [piece && piece.id === diy.picked?.id && 'selected', stud && 'has-stud', added && 'extra-stud'].filter(Boolean);
+            return <button type="button" key={key} data-row={cell.row} data-col={cell.col} aria-label={label + (reserved ? ' Mosaico' : '')}
+              title={title} className={classes.join(' ')} style={{'--cell': reserved ? '#346eb4' : piece?.color}}
+              disabled={reserved} {...diy.gridCellHandlers(cell)}/>;
+          })}
+        </div>
+      </div>
     </div>
     <div className="diy-block"><h3>{focus ? kitById.get(focus.type)?.label : '拼搭清单'}</h3><p className="hint">{focus ? (diy.placing ? '点击凸点放置' : '可移动、旋转或删除已选组件') : '选中一个已放置的组件进行编辑。'}</p>
     <div className="diy-actions">
       <button className="button" disabled={!focus} onClick={diy.rotate}><ArrowClockwise size={15}/>旋转</button>
       {diy.placing ? <button className="button" onClick={diy.cancel}><X size={15}/>取消</button> : <><button className="button" disabled={!diy.picked} onClick={diy.move}><ArrowsOutCardinal size={15}/>移动</button><button className="button icon" aria-label="删除组件" disabled={!diy.picked} onClick={diy.remove}><Trash size={15}/></button></>}
     </div>
-    <div className="diy-pieces">{diy.pieces.map(piece => <button className={'diy-piece ' + (piece.id === diy.picked?.id ? 'selected' : '')} type="button" draggable key={piece.id} onClick={() => diy.select(piece.id)} onDragStart={event => diy.dragStart(event, piece)} onDragEnd={diy.dragEnd}><Cube color={piece.color} size={17}/><span>{kitById.get(piece.type)?.label}</span><small>{piece.row + 1}, {piece.col + 1} · {piece.level} mm</small></button>)}</div></div>
+    <div className="diy-pieces">{diy.pieces.map(piece => <button className={'diy-piece ' + (piece.id === diy.picked?.id ? 'selected' : '')} type="button" draggable key={piece.id} onClick={() => diy.select(piece.id)} onDragStart={event => diy.dragStart(event, piece)} onDragEnd={diy.dragEnd}><Cube color={piece.color} size={17}/><span>{kitById.get(piece.type)?.label}</span><small>{onOriginalGrid(piece) ? `${piece.row + 1}, ${piece.col + 1}` : '扩展区'} · {piece.level} mm</small></button>)}</div></div>
   </div>;
 }

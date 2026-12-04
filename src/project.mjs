@@ -19,8 +19,13 @@ export const tireColors = [
   ['松绿', '#228166'], ['砂白', '#d9d1bd'],
 ];
 export function normalizeAppearance(input) {
-  const tireColor = /^#[0-9a-f]{6}$/i.test(input?.tireColor) ? input.tireColor.toLowerCase() : null;
-  return {tireColor, mosaico: input?.mosaico === true};
+  const color = value => typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : null;
+  return {
+    tireColor: color(input?.tireColor),
+    bodyColor: color(input?.bodyColor),
+    expandStuds: input?.expandStuds !== false,
+    mosaico: input?.mosaico === true,
+  };
 }
 export function saveFile(name, data, type = 'application/octet-stream') {
   const url = URL.createObjectURL(new Blob([data], {type}));

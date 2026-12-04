@@ -4,6 +4,7 @@ import test from 'node:test';
 import {Box3, Vector3} from 'three';
 import {DIY_CATALOG, STUD_GRID, cellToWorld, hasStud, movePiece, normalizePieces, occupiedCells, piecePose, placePiece, removePiece, topLevel, topStudCells, worldToCell} from '../src/diy.mjs';
 import {createDiyMesh} from '../src/diyMeshes.mjs';
+import {createRoofGrid} from '../src/roofGrid.mjs';
 
 const unit = (col, row, overrides = {}) => ({type: 'brick-1x1', col, row, ...overrides});
 
@@ -50,6 +51,52 @@ test('base pieces require an original stud and reject overhang and Mosaico colli
   assert.equal(placePiece([], unit(8, 2), {reserved}).code, 'reserved');
   assert.ok(placePiece([], unit(10, 2), {reserved}).ok);
   assert.ok(placePiece([], {type: 'brick-1x2', col: 1, row: 0}).ok);
+});
+
+test('extending the roof adds studs on the same 8 mm lattice and leaves the stock holes open', () => {
+  assert.equal(createRoofGrid(0, 0), STUD_GRID);
+  assert.equal(createRoofGrid(20, 16, false), STUD_GRID);
+  const grid = createRoofGrid(19.5, 16);
+  assert.deepEqual([grid.minCol, grid.maxCol, grid.minRow, grid.maxRow], [-2, 13, -2, 8]);
+  assert.deepEqual([grid.cols, grid.rows, grid.extraStuds.length], [16, 11, 92]);
+  for (let row = 0; row < STUD_GRID.rows; row++) {
+    for (let col = 0; col < STUD_GRID.cols; col++) {
+      assert.equal(hasStud(col, row, grid), hasStud(col, row));
+      assert.deepEqual(cellToWorld(col, row, grid), cellToWorld(col, row));
+    }
+  }
+  for (const cell of grid.extraStuds) {
+    assert.ok(hasStud(cell.col, cell.row, grid));
+    assert.ok(!hasStud(cell.col, cell.row));
+    const {x, z} = cellToWorld(cell.col, cell.row, grid);
+    assert.deepEqual(worldToCell(x, z, grid), cell);
+  }
+});
+
+test('expansion clears the rounded corners by at least the stud radius', () => {
+  const grid = createRoofGrid(8.05, 5);
+  assert.ok(hasStud(-1, 0, grid));
+  assert.ok(hasStud(0, -1, grid));
+  assert.equal(hasStud(-1, -1, grid), false);
+  for (const {col, row} of grid.extraStuds) {
+    const {x, z} = cellToWorld(col, row, grid);
+    const fromArcX = Math.max(0, Math.abs(x + 16) - (43 + 8.05));
+    const fromArcZ = Math.max(0, Math.abs(z + 20) - (26 + 5));
+    assert.ok(4 - Math.hypot(fromArcX, fromArcZ) >= STUD_GRID.studDiameter / 2 + .35 - 1e-6);
+  }
+});
+
+test('expanded negative coordinates support stacking and keep saved positions stable', () => {
+  const grid = createRoofGrid(19.5, 16);
+  const options = {grid};
+  const stock = placePiece([], unit(3, 1)).piece;
+  const lower = placePiece([stock], {type: 'brick-2x4', col: -2, row: -2}, options).piece;
+  const upper = placePiece([stock, lower], unit(-2, -2), options).piece;
+  assert.equal(upper.level, 9.6);
+  assert.deepEqual(normalizePieces([upper, lower, stock], options), [lower, stock, upper]);
+  assert.deepEqual(normalizePieces([lower, stock, upper]), [stock]);
+  assert.deepEqual(piecePose(stock, grid), piecePose(stock));
+  assert.equal(placePiece([], {type: 'brick-2x4', col: 12, row: -2}, options).code, 'outside');
 });
 
 test('parts stack at their actual heights using compatible top studs', () => {

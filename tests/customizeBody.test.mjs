@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {Box3, Vector3} from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {createBodyCustomizer, DEFAULT_TIRE_COLOR, normalizeTireColor} from '../src/customizeBody.mjs';
+import {createBodyCustomizer, DEFAULT_BODY_COLOR, DEFAULT_TIRE_COLOR, normalizeTireColor, shellTravelFor} from '../src/customizeBody.mjs';
 
 const directory = new URL('../public/model/', import.meta.url);
 const manifest = JSON.parse(await readFile(new URL('manifest.json', directory), 'utf8'));
@@ -16,6 +16,8 @@ const housing = mesh('part-0324');
 const originalCover = cover.geometry.getAttribute('position').array.slice();
 const originalCoverIndices = cover.geometry.getIndex().array.slice();
 const originalHousing = housing.geometry.getAttribute('position').array.slice();
+const paintedIds = ['part-0320', 'part-0324', 'part-0327'];
+const originalMaterials = paintedIds.map(id => mesh(id).material);
 const measure = () => new Box3().setFromObject(scene).getSize(new Vector3()).multiplyScalar(1000);
 const near = (actual, expected, tolerance = .02) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} differs from ${expected}`);
 const body = createBodyCustomizer(parts);
@@ -115,4 +117,44 @@ test('the stock corner seams stay closed and the lid faces keep their winding th
   }
   assert.deepEqual(cover.geometry.getAttribute('position').array, originalCover);
   assert.deepEqual(cover.geometry.getIndex().array, originalCoverIndices);
+});
+
+test('the roof grid travel matches the actual lid edges for short and expanded cars', () => {
+  assert.deepEqual(shellTravelFor(), {lengthTravel: 0, widthTravel: 0});
+  for (const values of [
+    {bodyLength: 101, bodyWidth: 104.75, wheelDiameter: 36},
+    {bodyLength: 133, bodyWidth: 128.75, wheelDiameter: 33.25},
+    {bodyLength: 141, bodyWidth: 136.75, wheelDiameter: 32},
+  ]) {
+    const {lengthTravel, widthTravel} = shellTravelFor(values);
+    body.apply(values);
+    const {min, max} = cover.geometry.boundingBox;
+    near(min.x, -.063 - lengthTravel, 1e-7);
+    near(max.x, .031 + lengthTravel, 1e-7);
+    near(min.z, -.04999994 - widthTravel, 1e-7);
+    near(max.z, .01 + widthTravel, 1e-7);
+  }
+});
+
+test('the shell color is isolated from the tires, internal mechanism and source materials', () => {
+  const interior = mesh('part-0321').material;
+  const wheelHub = mesh('part-0329').material;
+  const stockHex = originalMaterials.map(material => material.color.getHexString());
+  assert.equal('#' + stockHex.at(-1), DEFAULT_BODY_COLOR);
+  assert.equal(originalMaterials.at(-1), wheelHub);
+  assert.equal(wheelHub, interior);
+
+  body.apply({}, '#654321', '#123AbC');
+  const paint = paintedIds.map(id => mesh(id).material);
+  paint.forEach((material, index) => {
+    assert.notEqual(material, originalMaterials[index]);
+    assert.equal(material.color.getHexString(), '123abc');
+  });
+  assert.equal(wheelHub.color.getHexString(), stockHex.at(-1));
+  assert.equal(interior.color.getHexString(), stockHex.at(-1));
+  assert.equal(mesh('part-0001').material.color.getHexString(), '654321');
+
+  body.apply({}, null, null);
+  assert.deepEqual(paint.map(material => material.color.getHexString()), stockHex);
+  assert.equal(mesh('part-0001').material.color.getHexString(), DEFAULT_TIRE_COLOR.slice(1));
 });

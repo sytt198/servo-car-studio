@@ -10,7 +10,8 @@ const originalStudRows = [
 
 // Coordinates measured in millimetres from the original Fusion lid, part-0327.
 export const STUD_GRID = Object.freeze({
-  cols: 12, rows: 7, pitch: 8, originX: -60.25, originZ: -43.99994,
+  cols: 12, rows: 7, minCol: 0, maxCol: 11, minRow: 0, maxRow: 6,
+  pitch: 8, originX: -60.25, originZ: -43.99994, extraStuds: Object.freeze([]),
   surfaceY: 31, studHeight: 1.8, studDiameter: 4.8, mask: Object.freeze(originalStudRows),
 });
 
@@ -67,9 +68,18 @@ export function topStudCells(piece) {
   });
 }
 
+function withinGrid(col, row, grid) {
+  const minCol = grid.minCol ?? 0;
+  const minRow = grid.minRow ?? 0;
+  return Number.isInteger(col) && Number.isInteger(row)
+    && col >= minCol && row >= minRow
+    && col <= (grid.maxCol ?? minCol + grid.cols - 1)
+    && row <= (grid.maxRow ?? minRow + grid.rows - 1);
+}
+
 export function hasStud(col, row, grid = STUD_GRID) {
-  return Number.isInteger(col) && Number.isInteger(row) && col >= 0 && row >= 0 && col < grid.cols && row < grid.rows
-    && (!grid.mask || grid.mask[row]?.[col] === '1');
+  return withinGrid(col, row, grid) && (!grid.mask || grid.mask[row]?.[col] === '1'
+    || (grid.extraStuds?.some(stud => stud.col === col && stud.row === row) ?? false));
 }
 
 export function worldToCell(x, z, grid = STUD_GRID) {
@@ -118,8 +128,8 @@ export function placePiece(pieces, candidate, {grid = STUD_GRID, reserved = []} 
     color: validColor(candidate.color) ? candidate.color.toLowerCase() : spec.defaultColor,
   };
   const size = footprint(piece);
-  if (![piece.col, piece.row].every(Number.isInteger) || piece.col < 0 || piece.row < 0
-    || piece.col + size.cols > grid.cols || piece.row + size.rows > grid.rows) {
+  if (!withinGrid(piece.col, piece.row, grid)
+    || !withinGrid(piece.col + size.cols - 1, piece.row + size.rows - 1, grid)) {
     return failure('outside', '组件超出了底架范围。');
   }
 

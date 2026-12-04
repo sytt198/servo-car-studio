@@ -3,9 +3,10 @@ import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {base, adjustmentDelta} from './project.mjs';
 import {createBodyCustomizer} from './customizeBody.mjs';
-import {STUD_GRID, topLevel, worldToCell} from './diy.mjs';
+import {cellToWorld, STUD_GRID, topLevel, worldToCell} from './diy.mjs';
 import {createDiyMesh} from './diyMeshes.mjs';
 import {createMosaico, MOSAICO_SLOT} from './mosaico.mjs';
 
@@ -17,7 +18,8 @@ const directions = {iso: [-1.55, 1.28, 1.72], top: [0, 1, .001], front: [-1, .05
 function applyAssembly(state, props, includePresentation = true) {
   const {manifest, values, selected, exploded, hidden, motion} = props;
   const {car, parts, center, wheels, outline} = state;
-  state.customizer.apply(values, props.appearance.tireColor);
+  state.customizer.apply(values, props.appearance.tireColor, props.appearance.bodyColor);
+  updateRoofStuds(state, props.studGrid);
   updateBuild(state, props, includePresentation);
   const displaced = new Map();
   for (const adjustment of manifest.adjustments ?? []) {
@@ -59,13 +61,39 @@ function applyAssembly(state, props, includePresentation = true) {
   if (outline.visible) outline.box.setFromObject(selectedPart);
 }
 
+function updateRoofStuds(state, grid) {
+  const previous = state.extraStuds;
+  const next = grid.extraStuds;
+  if (previous === next) return;
+  state.extraStuds = next;
+  if (previous?.length === next.length && next.every(({col, row}, i) => previous[i].col === col && previous[i].row === row)) return;
+  state.studMesh?.removeFromParent();
+  state.studMesh?.geometry.dispose();
+  state.studMesh = null;
+  const lid = state.parts.get('part-0327')?.object;
+  if (!lid || !next.length) return;
+  const radius = grid.studDiameter / 2000;
+  const height = grid.studHeight / 1000;
+  const template = new THREE.CylinderGeometry(radius, radius, height, 24, 1);
+  const studs = next.map(({col, row}) => {
+    const {x, y, z} = cellToWorld(col, row, grid);
+    return template.clone().translate(x / 1000, y / 1000 + height / 2, z / 1000);
+  });
+  const geometry = mergeGeometries(studs);
+  template.dispose();
+  studs.forEach(stud => stud.dispose());
+  state.studMesh = new THREE.Mesh(geometry, lid.material);
+  state.studMesh.name = '扩展车顶凸点';
+  lid.add(state.studMesh);
+}
+
 function updateBuild(state, props, includePresentation) {
   if (state.pieces !== props.pieces) {
     state.pieces = props.pieces;
     disposeModel(state.bricks);
     state.bricks.clear();
     for (const piece of props.pieces) {
-      const brick = createDiyMesh(piece);
+      const brick = createDiyMesh(piece, props.studGrid);
       brick.name = 'diy-' + piece.id;
       state.bricks.add(brick);
     }
@@ -78,7 +106,7 @@ function updateBuild(state, props, includePresentation) {
   disposeModel(state.ghost);
   state.ghost.clear();
   if (!hover) return;
-  const mesh = createDiyMesh(hover);
+  const mesh = createDiyMesh(hover, props.studGrid);
   mesh.traverse(node => {
     if (!node.material) return;
     node.material.transparent = true;
@@ -248,18 +276,18 @@ export default forwardRef(function Vehicle(props, ref) {
     state.pickDiy = (x, y) => {
       if (!state.kit || !pointRay(x, y)) return null;
       const shift = state.kit.position;
-      const placed = latest.current.pieces;
+      const {pieces: placed, studGrid} = latest.current;
       for (const hit of raycaster.intersectObject(state.bricks, true)) {
         let node = hit.object;
         while (node && !node.userData.diyId) node = node.parent;
         const piece = placed.find(item => item.id === node?.userData.diyId);
         if (!piece || 'diy-' + piece.id === latest.current.diy?.moving) continue;
-        const cell = worldToCell((hit.point.x - shift.x) * 1000, (hit.point.z - shift.z) * 1000);
+        const cell = worldToCell((hit.point.x - shift.x) * 1000, (hit.point.z - shift.z) * 1000, studGrid);
         if (cell) return {...cell, level: topLevel(piece), partId: piece.id};
       }
-      plane.constant = -(STUD_GRID.surfaceY / 1000 + shift.y);
+      plane.constant = -(studGrid.surfaceY / 1000 + shift.y);
       if (!raycaster.ray.intersectPlane(plane, planeHit)) return null;
-      return worldToCell((planeHit.x - shift.x) * 1000, (planeHit.z - shift.z) * 1000);
+      return worldToCell((planeHit.x - shift.x) * 1000, (planeHit.z - shift.z) * 1000, studGrid);
     };
     let downX = 0;
     let downY = 0;
