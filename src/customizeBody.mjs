@@ -1,5 +1,6 @@
 import {Vector3} from 'three';
 import {resizeTread} from './geometry.mjs';
+import {prepareLid} from './lidGeometry.mjs';
 
 export const DEFAULT_TIRE_COLOR = '#4b515a';
 export const bodyParameters = [
@@ -80,25 +81,16 @@ export function mirrorWheelGeometry(source) {
 
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
 const band = (value, from, to) => clamp((value - from) / (to - from), 0, 1) * 2 - 1;
-const edge = (value, min, minEnd, maxStart, max) => value < minEnd
-  ? -clamp((minEnd - value) / (minEnd - min), 0, 1)
-  : clamp((value - maxStart) / (max - maxStart), 0, 1);
+const shellX = (x, travel) => x + travel * band(x, -.044, -.0065);
+const shellZ = (z, travel) => z + travel * band(z, -.032, -.008);
 
 function stretchShell(source, id, lengthTravel, widthTravel) {
   const {geometry, position} = source;
   const target = geometry.getAttribute('position').array;
-  const isCover = id === 'part-0327';
+  // The outer mounting zones translate rigidly. The spans between them take up the change in size.
   for (let i = 0; i < position.length; i += 3) {
-    const x = position[i], z = position[i + 2];
-    if (isCover) {
-      // All stud vertices lie inside these margins. Stretching only the uninterrupted rim preserves stud fit.
-      target[i] = x + Math.max(0, lengthTravel) * edge(x, -.063, -.06265, .03015, .031);
-      target[i + 2] = z + widthTravel * edge(z, -.050, -.0464, .00641, .010);
-    } else {
-      // The outer mounting zones translate rigidly. Changes are absorbed by the spans between the mounts.
-      target[i] = x + (id === 'part-0321' ? 0 : lengthTravel * band(x, -.044, -.0065));
-      target[i + 2] = z + widthTravel * band(z, -.032, -.008);
-    }
+    if (id !== 'part-0321') target[i] = shellX(position[i], lengthTravel);
+    target[i + 2] = shellZ(position[i + 2], widthTravel);
   }
   updateGeometry(source, !lengthTravel && !widthTravel);
 }
@@ -127,10 +119,13 @@ export function createBodyCustomizer(parts) {
   }
 
   const shells = new Map();
-  for (const id of ['part-0320', 'part-0321', 'part-0324', 'part-0327']) {
+  for (const id of ['part-0320', 'part-0321', 'part-0324']) {
     const geometry = parts.get(id)?.object.geometry;
     if (geometry) shells.set(id, restGeometry(geometry));
   }
+  const lidGeometry = parts.get('part-0327')?.object.geometry;
+  const lid = lidGeometry && restGeometry(lidGeometry);
+  const stretchLid = lid && prepareLid(lid.geometry, lid.position);
   const offsets = new Map([...movingParts.keys(), 'part-0321'].map(id => [id, new Vector3()]));
   const zero = new Vector3();
   let lastDiameter, lastLength, lastWidth, lastTireColor;
@@ -162,7 +157,14 @@ export function createBodyCustomizer(parts) {
         const widthTravel = (width - widthParameter.default) / 2000;
         for (const [id, [x, z]] of movingParts) offsets.get(id).set(x * lengthTravel, 0, z * widthTravel);
         offsets.get('part-0321').set(-lengthTravel, 0, 0);
-        for (const [id, shell] of shells) stretchShell(shell, id, lengthTravel, widthTravel);
+        // A larger tyre can move the axles inward at the minimum size. Do not
+        // shorten the case past the original lid and its outermost studs.
+        const shellTravel = Math.max(0, lengthTravel);
+        for (const [id, shell] of shells) stretchShell(shell, id, shellTravel, widthTravel);
+        if (stretchLid) {
+          stretchLid(shellTravel, widthTravel, shellX, shellZ);
+          updateGeometry(lid, !shellTravel && !widthTravel);
+        }
       }
       lastLength = length;
       lastWidth = width;

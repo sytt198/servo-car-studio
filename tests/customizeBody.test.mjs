@@ -12,7 +12,10 @@ const {scene} = await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteO
 const parts = new Map(manifest.parts.map(part => [part.id, {object: scene.getObjectByName(part.id)}]));
 const mesh = id => parts.get(id).object;
 const cover = mesh('part-0327');
+const housing = mesh('part-0324');
 const originalCover = cover.geometry.getAttribute('position').array.slice();
+const originalCoverIndices = cover.geometry.getIndex().array.slice();
+const originalHousing = housing.geometry.getAttribute('position').array.slice();
 const measure = () => new Box3().setFromObject(scene).getSize(new Vector3()).multiplyScalar(1000);
 const near = (actual, expected, tolerance = .02) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} differs from ${expected}`);
 const body = createBodyCustomizer(parts);
@@ -67,4 +70,49 @@ test('resizing actual CAD preserves the studs, adjusts outer dimensions and matc
   assert.equal(mesh('part-0331').getObjectByName('part-0331-tread').material.color.getHexString(), 'ed7435');
   assert.equal(normalizeTireColor('#ED7435'), '#ed7435');
   assert.equal(normalizeTireColor('banana'), DEFAULT_TIRE_COLOR);
+});
+
+test('the stock corner seams stay closed and the lid faces keep their winding throughout resizing', () => {
+  const pointsAt = (positions, y) => Array.from({length: positions.length / 3}, (_, index) => index * 3)
+    .filter(index => Math.abs(positions[index + 1] - y) < 1e-6);
+  const xzDistance = (a, i, b, j) => Math.hypot(a[i] - b[j], a[i + 2] - b[j + 2]);
+  const housingTop = pointsAt(originalHousing, .028);
+  const coverTop = pointsAt(originalCover, .031);
+  const cornerSeams = pointsAt(originalCover, .028).flatMap(lower => {
+    const wall = housingTop.find(index => xzDistance(originalHousing, index, originalCover, lower) < 1e-6);
+    const upper = coverTop.find(index => xzDistance(originalCover, index, originalCover, lower) < 1e-7);
+    return wall == null || upper == null ? [] : [{wall, lower, upper}];
+  });
+  assert.ok(cornerSeams.length >= 24, 'the original model must contain all four rounded seams');
+  const fixedPoints = Array.from({length: originalCover.length / 3}, (_, index) => index * 3)
+    .filter(index => !cornerSeams.some(({lower}) => xzDistance(originalCover, index, originalCover, lower) < 1e-7));
+
+  for (const [bodyLength, bodyWidth, wheelDiameter] of [
+    [101, 104.75, 34], [120, 104.75, 34], [101, 136.75, 34],
+    [121, 118.75, 34], [141, 136.75, 32], [101, 104.75, 36], [101, 104.75, 34],
+  ]) {
+    body.apply({bodyLength, bodyWidth, wheelDiameter});
+    const positions = cover.geometry.getAttribute('position').array;
+    const shell = housing.geometry.getAttribute('position').array;
+    for (const {wall, lower, upper} of cornerSeams) {
+      near(xzDistance(shell, wall, positions, lower) * 1000, 0, .005);
+      near(xzDistance(positions, lower, positions, upper) * 1000, 0, .005);
+    }
+    for (const i of fixedPoints) {
+      assert.equal(positions[i], originalCover[i]);
+      assert.equal(positions[i + 1], originalCover[i + 1]);
+      assert.equal(positions[i + 2], originalCover[i + 2]);
+    }
+    const indices = cover.geometry.getIndex().array;
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = indices[i] * 3, b = indices[i + 1] * 3, c = indices[i + 2] * 3;
+      const y = positions[a + 1];
+      if (y !== positions[b + 1] || y !== positions[c + 1] || ![.028, .031].some(level => Math.abs(y - level) < 1e-7)) continue;
+      const area = (positions[b] - positions[a]) * (positions[c + 2] - positions[a + 2])
+        - (positions[c] - positions[a]) * (positions[b + 2] - positions[a + 2]);
+      assert.ok(area * (y > .03 ? -1 : 1) > 0, 'lid cap contains a flipped or degenerate triangle');
+    }
+  }
+  assert.deepEqual(cover.geometry.getAttribute('position').array, originalCover);
+  assert.deepEqual(cover.geometry.getIndex().array, originalCoverIndices);
 });
