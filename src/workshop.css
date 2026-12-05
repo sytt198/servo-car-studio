@@ -80,6 +80,27 @@
 .c6-preview .hint, .c6-editor .hint { margin: 12px 0; }
 .c6-editor .button-row, .c6-downloads { margin-top: 11px; }
 .motion-tabs { overflow-x: auto; scrollbar-width: thin; }
+.workshop-revisions { display: inline-flex; margin: 8px 0 17px; }
+.workshop-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; margin-bottom: 15px; }
+.workshop-step > svg { color: var(--blue); margin-top: 2px; }
+.workshop-step ol { margin: 6px 0 0; padding-left: 19px; font-size: 13px; line-height: 1.55; }
+.workshop-step li + li { margin-top: 5px; }
+.workshop-table { width: 100%; border-collapse: collapse; margin: 8px 0; text-align: left; font-size: 12px; }
+.workshop-table th, .workshop-table td { padding: 7px; border-bottom: 1px solid var(--line); }
+.workshop-table th { background: #eef4fb; }
+.workshop-table td:first-child { white-space: nowrap; }
+.workshop-code-actions { margin-top: 10px; }
+.workshop-panel .model-settings { margin-top: 12px; }
+.station-connect, .station-actions, .station-result { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }
+.station-connect { background: #f1f6fc; }
+.station-connect p, .station-result p { margin: 7px 0 10px; font-size: 13px; }
+.station-port { display: flex; align-items: center; gap: 8px; margin: 7px 0 9px; font-size: 13px; }
+.station-port select { flex: 1; min-width: 0; }
+.station-result pre {
+  max-height: 245px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere;
+  margin: 7px 0 0; padding: 8px; border-radius: 6px; background: #eef2f8; font-size: 11px;
+}
+.workshop-panel .station-result + .primary { margin-top: 10px; }
 @media (max-width: 830px) {
   .diy-library { max-height: 270px; }
   .diy-library-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }

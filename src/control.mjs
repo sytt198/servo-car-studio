@@ -180,16 +180,20 @@ export function xiaoC6Hardware() {
 }
 
 export function validateHardware(config) {
-  if (!config || !['esp32c6', 'esp32s3'].includes(config.board)) throw new Error('请选择 ESP32-C6 或 ESP32-S3。');
-  const isC6 = config.board === 'esp32c6';
+  const maxPins = {esp32c6: 30, esp32s3: 48, esp32s31: 61};
+  if (!config || !Object.hasOwn(maxPins, config.board)) throw new Error('请选择 ESP32-C6、ESP32-S3 或 ESP32-S31。');
+  const unavailable = {
+    esp32c6: [12, 13, 24, 25, 26, 27, 28, 29, 30],
+    esp32s3: [19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 46],
+    esp32s31: [19, 20, 29, 33, 34, 41, 61],
+  }[config.board];
   for (const side of ['left', 'right']) {
     const label = side === 'left' ? '左' : '右';
     const pin = config[`${side}Pin`];
     const neutral = config[`${side}Neutral`];
     const span = config[`${side}Span`];
     const sign = config[`${side}Sign`];
-    const unavailable = isC6 ? [12, 13, 24, 25, 26, 27, 28, 29, 30] : [19, 20, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 46];
-    if (pin !== null && (!Number.isInteger(pin) || pin < 0 || pin > (isC6 ? 30 : 48) || unavailable.includes(pin))) {
+    if (pin !== null && (!Number.isInteger(pin) || pin < 0 || pin > maxPins[config.board] || unavailable.includes(pin))) {
       throw new Error(`${label}舵机 GPIO 需为可输出且未用于本板 USB 或保留接口的引脚。`);
     }
     if (!Number.isInteger(neutral) || neutral < 1400 || neutral > 1600) throw new Error(`${label}舵机中位需在 1400–1600 µs 内。`);
@@ -210,6 +214,7 @@ export function pulseWidth(speed, neutral, span, direction) {
 export function generateFirmware(plan, hardware = defaultHardware()) {
   const steps = validatePlan(plan);
   const config = validateHardware(hardware);
+  if (config.board === 'esp32s31') throw new Error('ESP32-S31 请选择「编译烧录」，通过 ESP-IDF 生成固件。');
   const target = config.board === 'esp32c6' ? 'ESP32C6' : 'ESP32S3';
   const pinGuard = config.leftPin === null || config.rightPin === null
     ? '#error "Enter confirmed left and right servo GPIO in the workbench first."\n' : '';

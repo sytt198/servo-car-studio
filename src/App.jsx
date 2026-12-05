@@ -8,11 +8,16 @@ import {base, getValues, normalizeAppearance, readDraft, routes, saveFile, store
 import {bodyParameters, DEFAULT_BODY_COLOR, DEFAULT_TIRE_COLOR, shellTravelFor} from './customizeBody.mjs';
 import {createRoofGrid} from './roofGrid.mjs';
 import {initialRemoteSource, normalizeRemoteSource, writeC6Project} from './C6Remote.jsx';
+import {readStationTransfer, STATION_HASH} from './stationClient.mjs';
 
 const draft = readDraft();
-const initialPlan = () => { try { return validatePlan(draft.plan); } catch { return DEFAULT_PLAN; } };
-const initialHardware = () => { try { return validateHardware(draft.hardware); } catch { return defaultHardware(); } };
-const currentRoute = () => routes.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'structure';
+const transfer = readStationTransfer(location.origin, location.hash);
+const initialPlan = () => { try { return validatePlan(transfer?.plan ?? draft.plan); } catch { return DEFAULT_PLAN; } };
+const initialHardware = () => { try { return validateHardware(transfer?.hardware ?? draft.hardware); } catch { return defaultHardware(); } };
+const currentRoute = () => {
+  const path = location.hash.slice(1).split('?')[0];
+  return routes.includes(path) ? path : 'structure';
+};
 const views = [['iso','等轴'],['top','顶视'],['front','正视'],['side','侧视']];
 const sections = [['structure', Cube, '结构参数'], ['motion', Code, '运动与代码'], ['export', BoxArrowDown, '项目导出']];
 const groupNames = {drive: '车轮与舵机', structure: '底盘与上装', power: '电池与供电', electronics: '电路板'};
@@ -56,6 +61,9 @@ export default function App() {
     if (enabled && !diy.canAddMosaico) { setNotice('请先移开 Mosaico 安装区的组件。'); return; }
     setAppearance(current => ({...current, mosaico: enabled}));
   };
+  useEffect(() => {
+    if (transfer) history.replaceState(history.state, '', STATION_HASH);
+  }, []);
   function changeRoof(nextValues, expandStuds) {
     if (!diy.canUseGrid(roofGridFor(nextValues, expandStuds))) {
       setNotice('请先在「自由拼搭」移开依赖扩展凸点的组件。');

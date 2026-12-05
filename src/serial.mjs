@@ -1,7 +1,7 @@
 import { FIRMWARE_SIGNATURE, SERIAL_BAUD } from './control.mjs';
 
 const encoder = new TextEncoder();
-const COMMAND = /^(?:PING|STOP|RUN|DRIVE -?(?:100|[1-9]?\d) -?(?:100|[1-9]?\d))$/;
+const COMMAND = /^(?:PING|INFO|ARM|RUN|KEEPALIVE|STOP|DRIVE -?(?:100|[1-9]?\d) -?(?:100|[1-9]?\d))$/;
 
 function withDeadline(promise, milliseconds, message) {
   let timer;

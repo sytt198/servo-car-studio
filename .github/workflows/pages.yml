@@ -24,6 +24,7 @@ jobs:
       - run: npm test
       - run: npm run check:model
       - run: npm run build
+      - run: npm run package:workshop
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
