@@ -1,5 +1,6 @@
 import {useState} from 'react';
 import {ArrowRight, Circuitry, Wrench} from '@phosphor-icons/react';
+import {base} from './project.mjs';
 
 export default function WorkshopGuide({onBuild}) {
   const [revision, setRevision] = useState('v4');
@@ -7,7 +8,7 @@ export default function WorkshopGuide({onBuild}) {
   return <div className="panel-body workshop-panel">
     <h2>组装与接线</h2>
     <div className="segmented workshop-revisions" aria-label="接线版本">
-      <button className={v4 ? 'active' : ''} aria-pressed={v4} onClick={() => setRevision('v4')}>MOSAICO V4</button>
+      <button className={v4 ? 'active' : ''} aria-pressed={v4} onClick={() => setRevision('v4')}>MOSAICO V4 · 12 月 5 日</button>
       <button className={!v4 ? 'active' : ''} aria-pressed={!v4} onClick={() => setRevision('c6')}>小车 v2 · XIAO C6</button>
     </div>
     <section className="workshop-step"><Wrench size={22}/><div>
@@ -24,11 +25,23 @@ export default function WorkshopGuide({onBuild}) {
         : <p className="hint">以下对应小车 v2 的 XIAO ESP32-C6 与原理图接口。按舵机实际接到车身的哪一侧，在网页里设定左右。</p>}
       <table className="workshop-table"><thead><tr><th>接线</th><th>{v4 ? 'V4 板图丝印' : '小车 v2 原理图'}</th></tr></thead><tbody>
         <tr><td>地线</td><td>{v4 ? 'GND（上）' : 'J7 / J8 第 3 脚 GND'}</td></tr>
-        <tr><td>舵机电源</td><td>{v4 ? '5V（中），通电前核对该口额定输出' : 'J7 / J8 第 2 脚 5V，舵机与控制器共地'}</td></tr>
-        <tr><td>控制信号</td><td>{v4 ? 'SIG（下），芯片 GPIO 以对应版原理图或通断实测为准' : 'J7 / J8 第 1 脚 SIG，XIAO D8/GPIO19、D9/GPIO20'}</td></tr>
+        <tr><td>舵机电源</td><td>{v4 ? '5V_SERVO（中，第 2 脚），舵机与控制器共地' : 'J7 / J8 第 2 脚 5V，舵机与控制器共地'}</td></tr>
+        {v4 ? <>
+          <tr><td>左轮 SIG</td><td>J7 第 1 脚 → XIAO D8 / GPIO19</td></tr>
+          <tr><td>右轮 SIG</td><td>J8 第 1 脚 → XIAO D9 / GPIO20</td></tr>
+        </> : <tr><td>控制信号</td><td>J7 / J8 第 1 脚 SIG，XIAO D8/GPIO19、D9/GPIO20</td></tr>}
       </tbody></table>
-      <p className="hint">{v4 ? '拔去 USB 和电池后，按 V4 原理图或测量 SIG 到 XIAO 引脚的通路确认 GPIO。串联电阻可能让通断档不响，可用电阻档核对。按 CN1 的 1S 3.7V 和正负丝印接电，并在插舵机前确认 5V 端电压与极性。' : 'C6 预设使用 GPIO19 为左、GPIO20 为右。若现场装配左右相反，可在网页对调信号设置。'}</p>
+      <p className="hint">{v4 ? 'CN1 使用 1S 锂电池（标称 3.7 V、满电 4.2 V）。接插前核对正负极，给舵机供电前测量两路 5V。按原理图，单接 XIAO USB 时舵机电源不供电。' : 'C6 预设使用 GPIO19 为左、GPIO20 为右。若现场装配左右相反，可在网页对调信号设置。'}</p>
+      {v4 && <div className="workshop-schematic">
+        <figure>
+          <img src={base + 'workshop/servo-headers-dec2026.png'} alt="12 月 5 日原理图。J7 和 J8 的第 1 脚是信号，第 2 脚是 5V_SERVO，第 3 脚是 GND。" loading="lazy" />
+          <figcaption>舵机接口 J7 与 J8 · 12 月 5 日原理图</figcaption>
+        </figure>
+        <details><summary>查看 XIAO 原理图接线</summary>
+          <img src={base + 'workshop/xiao-j3-dec2026.png'} alt="XIAO 右侧排母 J3。SERVO1_PWM 对应 3、4 脚，SERVO2_PWM 对应 5、6 脚。" loading="lazy" />
+        </details>
+      </div>}
     </div></section>
-    <button className="primary" onClick={onBuild}>进入编译烧录<ArrowRight size={16}/></button>
+    <button className="primary" onClick={() => onBuild(revision)}>{v4 ? '使用 V4 预设并编译' : '使用 v2 预设并编译'}<ArrowRight size={16}/></button>
   </div>;
 }

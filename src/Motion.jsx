@@ -2,9 +2,11 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import C6Remote from './C6Remote.jsx';
 import WorkshopStation from './WorkshopStation.jsx';
 import WorkshopGuide from './WorkshopGuide.jsx';
+import MotionFrames from './MotionFrames.jsx';
+import {currentMotionStep} from './motionFrames.mjs';
 import {ArrowsClockwise, Check, Code, DownloadSimple, Pause, Play, Plugs, Sparkle, Stop, WarningCircle} from '@phosphor-icons/react';
 import {askMotionProvider} from './assistant.mjs';
-import {compileMotion, DEFAULT_PROMPT, generateFirmware, planText, SERIAL_BAUD, serialDrive, timeline, validatePlan, xiaoC6Hardware} from './control.mjs';
+import {compileMotion, DEFAULT_PROMPT, generateFirmware, mosaicoV4Hardware, planText, SERIAL_BAUD, serialDrive, timeline, validatePlan, xiaoC6Hardware} from './control.mjs';
 import {saveFile} from './project.mjs';
 import {ServoSerial} from './serial.mjs';
 
@@ -48,7 +50,8 @@ export default function Motion({plan, setPlan, hardware, setHardware, scene, rem
   const connection = useRef(false);
   const segments = useMemo(() => timeline(plan), [plan]);
   const duration = segments.at(-1)?.end ?? 0;
-  const active = segments.find(step => elapsed >= step.start && elapsed < step.end) ?? {left: 0, right: 0};
+  const activeIndex = currentMotionStep(segments, elapsed);
+  const active = segments[activeIndex] ?? {left: 0, right: 0};
   let firmware = '';
   let firmwareError = '';
   try { firmware = generateFirmware(plan, hardware); }
@@ -174,18 +177,23 @@ export default function Motion({plan, setPlan, hardware, setHardware, scene, rem
     setPane(next);
   }
   function changeHardware(value) { stop(); setArmed(false); setHardware(value); }
+  function seek(time) { stop(); setElapsed(time); }
 
   return <div className="motion-layout">
     <section className="motion-left">
-      <div className="section-heading"><h1>动作预览</h1><p>左右轮指令随时间变化。轮转角度用于演示。</p></div>
+      <div className="section-heading"><h1>动作预览</h1><p>点选步骤图片跳到该动作，播放时会同步高亮。轮转角度用于演示。</p></div>
       <div className="motion-scene">{scene(wheelPose(segments, elapsed))}</div>
       <div className="transport"><button className="primary" onClick={preview} disabled={!duration}>{playing ? <Pause /> : <Play />}{playing ? '暂停预览' : '播放预览'}</button><button className="button icon" aria-label="回到起点" onClick={() => { stop(); setElapsed(0); }}><ArrowsClockwise /></button><span className="time mono">{(elapsed / 1000).toFixed(2)} / {(duration / 1000).toFixed(2)} s</span></div>
-      <Timeline segments={segments} duration={duration} elapsed={elapsed} seek={(value) => { stop(); setElapsed(value); }} />
+      <MotionFrames segments={segments} active={activeIndex} seek={seek}/>
+      <Timeline segments={segments} duration={duration} elapsed={elapsed} seek={seek} />
       <div className="wheel-readout"><span><i className="dot blue"/>左轮 <b>{Math.round(active.left * 100)}%</b></span><span><i className="dot jade"/>右轮 <b>{Math.round(active.right * 100)}%</b></span><span>指令值</span></div>
     </section>
     <section className="motion-right">
       <nav className="local-tabs motion-tabs" aria-label="控制工具">{[['actions','Vibe Coding'],['assembly','组装接线'],['station','编译烧录'],['device','连接实车'],['firmware','控制源码'],['remote','C6 热点遥控']].map(([id, title]) => <button key={id} className={pane === id ? 'active' : ''} aria-pressed={pane === id} onClick={() => changePane(id)}>{title}</button>)}</nav>
-      {pane === 'assembly' && <WorkshopGuide onBuild={() => changePane('station')}/>}
+      {pane === 'assembly' && <WorkshopGuide onBuild={revision => {
+        changeHardware(revision === 'v4' ? mosaicoV4Hardware(hardware) : xiaoC6Hardware());
+        changePane('station');
+      }}/>}
       {pane === 'station' && <WorkshopStation plan={plan} source={codeDraft} hardware={hardware} onApply={apply} onControl={() => changePane('device')} disconnectSerial={() => serial.current.disconnect()}>
         <Hardware hardware={hardware} setHardware={changeHardware} station/>
         <div className="editor-heading"><h3>待编译动作代码</h3><span className="mono">drive / wait / stop</span></div>
@@ -252,8 +260,11 @@ function Hardware({hardware, setHardware, station = false}) {
   const patch = (key, value) => setHardware({...hardware, [key]: value});
   return <details className="model-settings" open={station || undefined}><summary>板卡与舵机校准</summary>
     <label>板卡<select value={hardware.board} onChange={event => setHardware({...hardware, board: event.target.value, leftPin: null, rightPin: null})}><option value="esp32c6">XIAO ESP32-C6</option><option value="esp32s3" disabled={station}>ESP32-S3 · Arduino</option><option value="esp32s31">ESP32-S31</option></select></label>
-    <button className="button" onClick={() => setHardware(xiaoC6Hardware())}>载入小车 v2 · XIAO ESP32-C6</button>
-    <p className="hint">上述预设来自小车 v2。MOSAICO V4 载板上的 XIAO 也选择 ESP32-C6，填写现场核实的两路 SIG GPIO。</p>
+    <div className="button-row">
+      <button className="button" onClick={() => setHardware(mosaicoV4Hardware(hardware))}>载入 MOSAICO V4 · 12 月 5 日版</button>
+      <button className="button" onClick={() => setHardware(xiaoC6Hardware())}>载入小车 v2 · XIAO ESP32-C6</button>
+    </div>
+    <p className="hint">V4 预设按 J7 接左轮（D8 / GPIO19）、J8 接右轮（D9 / GPIO20），保留已填写的中位、方向和偏移。</p>
     {['left', 'right'].map((side, index) => <div key={side} className="hardware-grid"><b>{index ? '右' : '左'}舵机</b><label>GPIO<input type="number" value={hardware[`${side}Pin`] ?? ''} onChange={event => patch(`${side}Pin`, event.target.value === '' ? null : Number(event.target.value))}/></label><label>中位 µs<input type="number" value={hardware[`${side}Neutral`]} onChange={event => patch(`${side}Neutral`, Number(event.target.value))}/></label><label>偏移 µs<input type="number" value={hardware[`${side}Span`]} onChange={event => patch(`${side}Span`, Number(event.target.value))}/></label><label>方向<select value={hardware[`${side}Sign`]} onChange={event => patch(`${side}Sign`, Number(event.target.value))}><option value="1">正向</option><option value="-1">反向</option></select></label></div>)}
   </details>;
 }

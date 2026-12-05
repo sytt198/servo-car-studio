@@ -123,7 +123,7 @@ export default function WorkshopStation({plan, source, hardware, children, onApp
       </section>
       <section className="station-actions">
         <h3>2. 选择控制器的 USB 串口并写入</h3>
-        <p className="hint">MOSAICO V4 请接载板上的 XIAO USB 数据口。写入会替换所选芯片当前的应用固件。</p>
+        <p className="hint">MOSAICO V4 请接载板上的 XIAO USB 数据口。12 月 5 日版预设为左轮 J7 / GPIO19、右轮 J8 / GPIO20。写入会替换所选芯片当前的应用固件。</p>
         <label className="station-port"><span>USB 串口</span><select value={port} onChange={event => {setPort(event.target.value); setChecked(false);}}>
           <option value="">选择连接的控制器</option>{ports.map(item => <option key={item.path} value={item.path}>{item.path} · {item.label}</option>)}
         </select></label>

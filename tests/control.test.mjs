@@ -4,6 +4,7 @@ import {
   compileMotion,
   defaultHardware,
   generateFirmware,
+  mosaicoV4Hardware,
   motionAt,
   planText,
   serialDrive,
@@ -65,4 +66,10 @@ test('firmware pins are blank by default, preset is sourced, and duplicate pins 
   assert.doesNotMatch(source, /#error "Enter confirmed/);
   assert.throws(() => generateFirmware(plan, { ...hardware, leftPin: 20 }), /不同/);
   assert.throws(() => generateFirmware(plan, { ...hardware, leftNeutral: 1900 }), /中位/);
+});
+
+test('the December 5 V4 preset uses the J7 and J8 pins without replacing calibration', () => {
+  const saved = {...defaultHardware(), board: 'esp32s31', leftPin: 4, rightPin: 5, leftNeutral: 1510, rightSpan: 170, rightSign: 1};
+  assert.deepEqual(mosaicoV4Hardware(saved), {...saved, board: 'esp32c6', leftPin: 19, rightPin: 20});
+  assert.equal(saved.leftPin, 4);
 });

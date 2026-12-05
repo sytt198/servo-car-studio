@@ -80,6 +80,30 @@
 .c6-preview .hint, .c6-editor .hint { margin: 12px 0; }
 .c6-editor .button-row, .c6-downloads { margin-top: 11px; }
 .motion-tabs { overflow-x: auto; scrollbar-width: thin; }
+.motion-left { width: 100%; }
+.motion-frames { padding: 0 18px 10px; min-width: 0; }
+.motion-frames-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.motion-frames-heading h2 { margin: 0; font-size: 15px; }
+.motion-frames-heading > span { color: #52647e; font-size: 11px; }
+.motion-frame-strip { display: flex; gap: 8px; margin: 0 -3px; padding: 3px 3px 7px; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.motion-frame-strip > li { flex: 0 0 calc((100% - 24px) / 4); min-width: 118px; }
+.motion-frame {
+  display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0 0 7px; text-align: left;
+  overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: white; color: #273854;
+}
+.motion-frame:hover { border-color: #93aeda; }
+.motion-frame[aria-current="step"] { border-color: var(--blue); background: #eef4ff; box-shadow: 0 0 0 1px var(--blue); }
+.motion-frame:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.motion-frame img { display: block; width: 100%; height: auto; aspect-ratio: 20 / 11; object-fit: cover; background: #ebf1f8; }
+.motion-frame-title { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; padding: 6px 6px 3px; }
+.motion-frame-title b { font-size: 11px; }
+.motion-frame-title > span, .motion-frame-wheels { font-size: 10px; color: #52647e; }
+.motion-frame-title > span { white-space: nowrap; }
+.motion-frame-wheels { padding: 0 6px; margin-top: auto; white-space: nowrap; }
+@media (max-width: 650px) {
+  .motion-frames { padding-inline: 12px; }
+  .motion-frame-strip > li { flex-basis: calc((100% - 16px) / 3); }
+}
 .workshop-revisions { display: inline-flex; margin: 8px 0 17px; }
 .workshop-step { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 9px; margin-bottom: 15px; }
 .workshop-step > svg { color: var(--blue); margin-top: 2px; }
@@ -89,6 +113,11 @@
 .workshop-table th, .workshop-table td { padding: 7px; border-bottom: 1px solid var(--line); }
 .workshop-table th { background: #eef4fb; }
 .workshop-table td:first-child { white-space: nowrap; }
+.workshop-schematic { margin: 10px 0 0; }
+.workshop-schematic figure { margin: 0 0 8px; }
+.workshop-schematic img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 8px; background: #fbf8f3; }
+.workshop-schematic figcaption { margin-top: 5px; color: #53647d; font-size: 11px; }
+.workshop-schematic summary { cursor: pointer; color: var(--blue); font-size: 13px; padding: 6px 0; }
 .workshop-code-actions { margin-top: 10px; }
 .workshop-panel .model-settings { margin-top: 12px; }
 .station-connect, .station-actions, .station-result { margin-top: 14px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; }

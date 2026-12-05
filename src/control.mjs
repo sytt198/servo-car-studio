@@ -179,6 +179,12 @@ export function xiaoC6Hardware() {
   return { ...defaultHardware(), leftPin: 19, rightPin: 20 };
 }
 
+// 2026-12-05 schematic: J7 and J8 signals reach D8 and D9 through R12 and R13.
+// Install the left wheel on J7 and the right wheel on J8 to use this convention.
+export function mosaicoV4Hardware(settings = defaultHardware()) {
+  return {...settings, board: 'esp32c6', leftPin: 19, rightPin: 20};
+}
+
 export function validateHardware(config) {
   const maxPins = {esp32c6: 30, esp32s3: 48, esp32s31: 61};
   if (!config || !Object.hasOwn(maxPins, config.board)) throw new Error('请选择 ESP32-C6、ESP32-S3 或 ESP32-S31。');

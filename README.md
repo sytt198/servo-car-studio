@@ -12,9 +12,9 @@
 
 ## 运动与代码
 
-- 「组装接线」包含 MOSAICO V4 的接口朝向、孔位和接线步骤。「编译烧录」可在桌面启动本机服务后，从网页使用 ESP-IDF 编译动作代码，与 USB 实车控制衔接。[现场烧录工作台说明](docs/FLASH_WORKSHOP.md)
+- 「组装接线」包含 MOSAICO V4 的 12 月 5 日原理图截图和接线预设，按左轮 J7/GPIO19、右轮 J8/GPIO20 接线。「编译烧录」通过本机 ESP-IDF 编译动作代码，与 USB 实车控制衔接。[现场烧录工作台说明](docs/FLASH_WORKSHOP.md)
 
-- 「Vibe Coding」将动作描述变成可校验的动作草案，页面预览左右轮命令和时序。也可直接编辑 `drive / wait / stop`。
+- 「Vibe Coding」将动作描述变成可校验的动作草案，也可直接编辑 `drive / wait / stop`。「动作预览」为每一步生成基于原车三维模型的动作图，显示左右轮命令，并与播放时间同步。
 - 「控制源码」保留 Arduino 草图和 USB 串口控制，烧录前按板型确认 GPIO 和舵机中位。
 - 「C6 热点遥控」沿用已有 ESP-IDF 热点控制页，模拟方向、速度、急停和校准。可在线编辑 HTML/CSS 并预览页面。修改的 JavaScript 随源码下载，由重新编译的固件运行。点击「下载 ESP-IDF 工程」保存含修改页的工程。
 - 实车使用 XIAO ESP32-C6 的 `MakerCar-C6` 热点。下载的 ESP-IDF 工程支持在本机设置热点密码。D8/GPIO19 预设左轮，D9/GPIO20 预设右轮。[实车控制页](http://192.168.4.1/) · [固件说明](firmware/esp32c6-sg90-web/README.md)
